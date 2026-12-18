@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Controle;
+use Bungalows\Devis;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -54,13 +55,16 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 Flight::route('POST /devis', function () {
+    $db = Base::ouvrir();
     $saisie = demande();
-    $refus = Controle::demande(Base::ouvrir(), $saisie, jourDuFormulaire());
+    $jour = jourDuFormulaire();
+    $refus = Controle::demande($db, $saisie, $jour);
     if ($refus !== []) {
         page(['saisie' => $saisie, 'resultat' => ['erreurs' => $refus, 'reservable' => false]]);
         return;
     }
-    page(['saisie' => $saisie, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
+    $devis = Devis::calculer($db, $saisie, Controle::bungalow($db, $saisie['id_bungalow']), $jour);
+    page(['saisie' => $saisie, 'resultat' => $devis]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
