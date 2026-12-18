@@ -32,6 +32,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6 | R2 | Séjour qui se termine le jour où commence une fermeture, ou qui commence le jour où elle finit | Accepté : la fermeture a les mêmes bornes qu'une réservation (`fin` exclu) | Vanille 27/02 → 01/03/2027 et 08 → 10/03/2027 : acceptables ; 02 → 04/03/2027 : refus |
 | 7 | R12 | Arrivée dans moins de 7 jours : arrivée le jour même, 6 jours avant, 7 jours avant | Moins de 7 jours : le net entier est exigé ; 7 jours ou plus : 30 % arrondi au millier supérieur (comparaison stricte `< 7`) | Vanille 04 → 07/02/2027 : date du jour 04/02/2027 ou 29/01/2027 : acompte 612 000 (net entier) ; 28/01/2027 ou 18/12/2026 : acompte 184 000 |
 | 8 | R9 | Un séjour 100 % basse saison pour un client fidèle | Remise fidélité appliquée | |
+| 9 | | Une exception au milieu de l'insertion | `ROLLBACK`, la base n'est pas bloquée |
 
 ## Table de décision de l'annulation
 
@@ -76,6 +77,28 @@ Saison décidée par la **nuit d'arrivée** seulement (R14). Cas de test choisis
 5. Le 14 juillet est en saison moyenne (coefficient 120) : seuils normaux, 13 jours tombent dans le palier « 7 à 13 », donc 30 %. Le 15 juillet est en haute saison (coefficient 150) : seuils doublés, 13 jours tombent dans le palier « 4 à 13 », donc 70 %. Seule la nuit d'arrivée décide de la saison (R14), même si le reste du séjour est identique.
 
 6. Un `DELETE` effacerait la ligne : la gérante perdrait la pénalité due et le remboursement à faire (sa comptabilité), la somme déjà versée, la date d'annulation, et l'historique du client. Avec la suppression logique (`statut = 'ANNULEE'`), la ligne reste consultable et la réservation ne bloque plus le bungalow.
+
+7. Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser.
+
+ : séquence C1 vérifie → C2 vérifie → C1 insère → C2 insère ; avec BEGIN IMMEDIATE, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
+
+- Script de preuve de concurrence:
+
+```cmd
+PS D:\ITU\S5\Web_avance_Mr_Rojo\flight_php\EXAM_AVANT_NOEL_2026> php concurrence.php
+=== (a) Sans verrou : vérification puis insertion ===
+C1 libre=oui, C2 libre=oui
+Résultat (a) : 2 réservations sur la même période : double réservation
+
+=== (b) Avec Reservation::reserver (BEGIN IMMEDIATE) ===
+C1 : BEGIN IMMEDIATE actif (verrou pris)
+C2 : tentative Reservation::reserver pendant le verrou de C1...
+C2 : bloquée comme attendu (SQLSTATE[HY000]: General error: 5 database is locked)
+C1 : réservation insérée et COMMIT effectué
+C2 après COMMIT : {"erreurs":["Bungalow occupé sur cette période (réservation ou fermeture)."]}
+Résultat (b) : 1 réservation confirmée sur la période
+PS D:\ITU\S5\Web_avance_Mr_Rojo\flight_php\EXAM_AVANT_NOEL_2026>
+```
 
 ## Bogue le plus instructif
 

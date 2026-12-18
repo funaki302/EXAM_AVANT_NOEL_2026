@@ -19,7 +19,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | 6 | 14:02 | 2 | Remplir Notes.md, journal | 6df9b90 | | |
 | 7 | 14:20 | 3 | Creation de src/Reservation.php -> verrouillée transaction | 41a4523 | | |
 | 8 | 14:30 | 3 | Ajout dans route public/index.php 'POST /reserver' | c9f10ab | | |
-| 9 | | | | | | |
+| 9 | 14:58 | 3 | Script de preuve de concurrence | 87b909e | lancement de `php concurence.php` | `Sans verrou`: double reservation sur meme periode accepter. `Avec verrou`: double reservation sur meme periode refuser. |
 | 10 | | | | | | |
 
 ## Relectures croisées

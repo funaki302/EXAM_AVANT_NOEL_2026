@@ -168,30 +168,30 @@ nuits → prix de chaque nuit → sous-total
 
 ### B3.2 Route `POST /reserver`
 - [ ] `$r = Reservation::reserver(Base::ouvrir(), demande(), jourDuFormulaire());`
-- [ ] Succès : `message` de type `ok` (« Réservation n° X enregistrée, acompte versé : … »). La réservation apparaît dans la liste.
-- [ ] Refus : `message` de type `erreur`, ou `resultat['erreurs']`, avec la saisie réaffichée
-- [ ] Commit : `Ajout de la route de réservation`
+- [x] Succès : `message` de type `ok` (« Réservation n° X enregistrée, acompte versé : … »). La réservation apparaît dans la liste.
+- [x] Refus : `message` de type `erreur`, ou `resultat['erreurs']`, avec la saisie réaffichée
+- [x] Commit : `Ajout de la route de réservation`
 
 ### B3.3 Jeux d'essai de réservation
-- [ ] Vanille du 10 au 15/08/2027, client inconnu, jour 2026-12-18 : enregistrée avec net **1 458 000**, taxe **20 000**, versé **438 000**
-- [ ] Réserver **deux fois de suite** le même séjour : la seconde est **refusée** (occupé)
-- [ ] Après annulation par A, recréer la **même** réservation : **acceptée**
-- [ ] **R9 au niveau 3** : un séjour **annulé** ou **futur** ne compte pas comme séjour terminé
-  - [ ] Futur : au 2026-12-18, Rakoto a 3 réservations confirmées, mais `sejoursTermines` donne **2** (janvier 2027 n'est pas terminé). Au 2027-01-14, cela donne **3**.
-  - [ ] Annulé : annuler le séjour de Rakoto de janvier 2027 (jour 2027-01-03), puis au 2027-01-20 `sejoursTermines` donne toujours **2**
+- [x] Vanille du 10 au 15/08/2027, client inconnu, jour 2026-12-18 : enregistrée avec net **1 458 000**, taxe **20 000**, versé **438 000**
+- [x] Réserver **deux fois de suite** le même séjour : la seconde est **refusée** (occupé)
+- [x] Après annulation par A, recréer la **même** réservation : **acceptée**
+- [x] **R9 au niveau 3** : un séjour **annulé** ou **futur** ne compte pas comme séjour terminé
+  - [x] Futur : au 2026-12-18, Rakoto a 3 réservations confirmées, mais `sejoursTermines` donne **2** (janvier 2027 n'est pas terminé). Au 2027-01-14, cela donne **3**.
+  - [x] Annulé : annuler le séjour de Rakoto de janvier 2027 (jour 2027-01-03), puis au 2027-01-20 `sejoursTermines` donne toujours **2**
 
 ### B3.4 Script `concurrence.php` (à la racine)
-- [ ] Travailler sur une **copie** de la base (par exemple `data/concurrence.sqlite`, recréée à chaque lancement depuis `schema.sql` et `seed.sql`)
-- [ ] Ouvrir **deux connexions PDO** (`$c1`, `$c2`) sur ce même fichier, avec `PDO::ATTR_TIMEOUT` à 1 seconde
-- [ ] **(a) Sans verrou** : `$c1` vérifie (libre), `$c2` vérifie (libre), `$c1` insère, `$c2` insère, puis afficher « 2 réservations sur la même période : double réservation »
-- [ ] **(b) Avec ma méthode** : `$c1` fait `BEGIN IMMEDIATE` (transaction en cours) ; `$c2` tente `Reservation::reserver`, est **bloquée** (exception « database is locked ») et le script l'affiche ; `$c1` insère et fait `COMMIT` ; `$c2` réessaie et est **refusée** (bungalow occupé)
-- [ ] Afficher clairement chaque étape (`echo`)
-- [ ] Lancer : `php concurrence.php`, puis coller la sortie dans `NOTES.md`
-- [ ] Commit : `Script de preuve de concurrence`
+- [x] Travailler sur une **copie** de la base (par exemple `data/concurrence.sqlite`, recréée à chaque lancement depuis `schema.sql` et `seed.sql`)
+- [x] Ouvrir **deux connexions PDO** (`$c1`, `$c2`) sur ce même fichier, avec `PDO::ATTR_TIMEOUT` à 1 seconde
+- [x] **(a) Sans verrou** : `$c1` vérifie (libre), `$c2` vérifie (libre), `$c1` insère, `$c2` insère, puis afficher « 2 réservations sur la même période : double réservation »
+- [x] **(b) Avec ma méthode** : `$c1` fait `BEGIN IMMEDIATE` (transaction en cours) ; `$c2` tente `Reservation::reserver`, est **bloquée** (exception « database is locked ») et le script l'affiche ; `$c1` insère et fait `COMMIT` ; `$c2` réessaie et est **refusée** (bungalow occupé)
+- [x] Afficher clairement chaque étape (`echo`)
+- [x] Lancer : `php concurrence.php`, puis coller la sortie dans `NOTES.md`
+- [x] Commit : `Script de preuve de concurrence`
 
 ### B3.5 Fin du niveau 3
-- [ ] **Q7** dans `NOTES.md` : séquence `C1 vérifie → C2 vérifie → C1 insère → C2 insère` ; avec `BEGIN IMMEDIATE`, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
-- [ ] Relire `Annulation` et la route `/annuler` (A) : remarque dans mon journal
+- [x] **Q7** dans `NOTES.md` : séquence `C1 vérifie → C2 vérifie → C1 insère → C2 insère` ; avec `BEGIN IMMEDIATE`, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
+- [x] Relire `Annulation` et la route `/annuler` (A) : remarque dans mon journal
 - [ ] A pose l'étiquette `niveau-3`
 - [ ] 1 cas limite dans `NOTES.md` (par exemple une exception au milieu de l'insertion : `ROLLBACK`, la base n'est pas bloquée)
 
