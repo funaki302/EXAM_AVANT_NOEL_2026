@@ -17,8 +17,8 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | 4 | 18/12 12h26 | 2 | Coefficients de saison (R5) | `816dadb` | Bornes : 05/01 = 150, 06/01 = 100, 01/05 = 120, 14/07 = 120, 15/07 = 150, 16/09 = 120, 15/12 = 150 | Haute saison de fin d'année : `ou`, pas `et` (à cheval sur deux années) |
 | 5 | 18/12 12h27 | 2 | Prix d'une nuit avec saison et week-end, détail nuit par nuit (R6) | `0e7f39d` | Vanille : jeudi 04/02 = 180 000, vendredi 05/02 = 216 000, vendredi 16/07 = 324 000 ; sous-totaux A à H | Calcul en entiers avec `Argent::arrondi` |
 | 6 | 18/12 12h27 | 2 | Séjour minimal (R7) dans `Controle` | `ff0f898` | 24 → 27/12/2027 : 5 nuits ; 14 → 16/07/2027 : 3 nuits ; 20 → 23/12/2027 : accepté | 20 → 23/12 : 3 nuits de haute saison, minimum 3 exactement atteint |
-| 7 | | | | | | |
-| 8 | | | | | | |
+| 7 | 18/12 13h23 | 2 | Correction de l'ordre des arguments de `Tarif::detail` dans `Devis` | `1b95362` | Avant : `TypeError` sur tout devis valide ; après : exemple A correct | Erreur trouvée en relisant le code de Coralie (contrat de nommage non respecté) |
+| 8 | 18/12 13h23 | 2 | Affichage du devis complet dans la route `POST /devis` | `7d55006` | Exemples A à H par la page : nuits, sous-total, remise, net, taxe, acompte exacts ; G avec jour 2027-02-26 : net entier | Acompte : 6 jours avant l'arrivée = net entier, 7 jours = 30 % |
 | 9 | | | | | | |
 | 10 | | | | | | |
 
@@ -27,7 +27,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `fdbeb2e` | `Disponibilite` correcte (bornes strictes, seules les `CONFIRMEE`, fermetures, paramètres liés). Remarque : aucun commentaire n'explique que `depart` et `fin` sont exclus | *(à remplir quand Coralie aura ajouté le commentaire)* |
-| 2 | | | |
+| 2 | `7925c30` | `Devis` appelait `Tarif::detail($arrivee, $depart, $prix)` au lieu de `detail($prix, $arrivee, $depart)` : `TypeError` sur tout devis valide. Autre remarque : l'exemple E affiche « Aucune » au lieu de « aucune (haute saison) » | `1b95362` (ordre corrigé) |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
