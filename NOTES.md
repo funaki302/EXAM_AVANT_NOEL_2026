@@ -19,7 +19,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | | une réservation annulée sur la même période ne bloque pas | | |
 
 ## Table de décision de l'annulation
 

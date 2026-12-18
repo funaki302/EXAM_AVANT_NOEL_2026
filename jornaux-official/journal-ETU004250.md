@@ -12,8 +12,8 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 12:03 | 1 | Creation de la class Disponiblite | d8bdd4d | | |
-| 2 | 12:15 | 1 | Completer les taches et notes | c8eb511 | | |
-| 3 | | | | | | |
+| 2 | 12:15 | 1 | Completer les taches et notes | c8eb511 | Jeux d'essai de disponibilité | |
+| 3 | 12:32 | 2 | Creation de src/Client.php | | | |
 | 4 | | | | | | |
 | 5 | | | | | | |
 | 6 | | | | | | |

@@ -57,19 +57,19 @@
 ### B1.3 Jeux d'essai de disponibilité
 | ✓ | Bungalow | Séjour | Attendu |
 |---|---|---|---|
-| [ ] | Ylang | 14 → 16/01/2027 | Refus : occupé (Rasoa Miora) |
-| [ ] | Ylang | 13 → 15/01/2027 | Refus : occupé (une nuit en commun) |
-| [ ] | Ylang | 12 → 16/01/2027 | Refus : occupé |
-| [ ] | Ylang | 16 → 18/01/2027 | Accepté (arrivée le jour d'un départ) |
+| [x] | Ylang | 14 → 16/01/2027 | Refus : occupé (Rasoa Miora) |
+| [x] | Ylang | 13 → 15/01/2027 | Refus : occupé (une nuit en commun) |
+| [x] | Ylang | 12 → 16/01/2027 | Refus : occupé |
+| [x] | Ylang | 16 → 18/01/2027 | Accepté (arrivée le jour d'un départ) |
 | [ ] | Vanille | 02 → 04/03/2027 | Refus : fermeture |
 | [ ] | Vanille | 27/02 → 01/03/2027 | Accepté (départ le jour de la fermeture) |
 | [ ] | Vanille | 08 → 10/03/2027 | Accepté (arrivée le jour de la réouverture) |
 | [ ] | Ylang | 13 → 15/01/2027 avec `ignorer` = id de Rasoa | Toujours occupé (Rakoto bloque encore la nuit du 13) |
 
 ### B1.4 Fin du niveau 1
-- [ ] **Q2** dans `NOTES.md` : départ le matin, arrivée l'après-midi, donc aucune nuit commune (exemple : un client part le 14 à 10 h, le suivant arrive le 14 à 14 h)
+- [x] **Q2** dans `NOTES.md` : départ le matin, arrivée l'après-midi, donc aucune nuit commune (exemple : un client part le 14 à 10 h, le suivant arrive le 14 à 14 h)
 - [ ] Relire `Validation`, `Controle` et la route `/devis` (A) : remarque dans mon journal
-- [ ] 1 cas limite dans `NOTES.md` (par exemple une réservation annulée sur la même période ne bloque pas)
+- [x] 1 cas limite dans `NOTES.md` (par exemple une réservation annulée sur la même période ne bloque pas)
 
 ---
 
@@ -78,8 +78,8 @@
 > J'utilise `Tarif::detail`, `Saison::estHaute` et `Argent::arrondi` de A : **attendre qu'ils soient poussés**, ou travailler avec des valeurs fixes en attendant.
 
 ### B2.1 Classe `src/Client.php` : `sejoursTermines(PDO $db, string $email, string $jour): int` (R9)
-- [ ] Normaliser le courriel : `strtolower(trim($email))`
-- [ ] Requête :
+- [x] Normaliser le courriel : `strtolower(trim($email))`
+- [x] Requête :
   ```sql
   SELECT COUNT(*) FROM reservation
   WHERE LOWER(TRIM(email)) = :email AND statut = 'CONFIRMEE' AND depart <= :jour
