@@ -16,7 +16,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 |---|---|---|---|---|---|---|---|
 | 1 | 11:50 | Gemini | Corriger la requete SQL pour verifier la disponibilite.  | gardée | aucun | jeu d'essai | d8bdd4d |
 | 2 | 12:44 | Gemini | Creer la fonction choisir dans src/Remise.php | gardée | aucun | | 60832cf |
-| 3 | | | | | | | |
+| 3 | 14:18 | Gemini | Corriger la class src/Reservation.php | gardee | aucun | | 41a4523 |
 | 4 | | | | | | | |
 | 5 | | | | | | | |
 
