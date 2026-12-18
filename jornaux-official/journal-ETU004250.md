@@ -14,7 +14,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | 1 | 12:03 | 1 | Creation de la class Disponiblite | d8bdd4d | | |
 | 2 | 12:15 | 1 | Completer les taches et notes | c8eb511 | Jeux d'essai de disponibilité | |
 | 3 | 12:32 | 2 | Creation de src/Client.php | befd80b | | |
-| 4 | 12:43 | 2 | Creation de src/Remise.php | | | |
+| 4 | 12:43 | 2 | Creation de src/Remise.php | 60832cf | | |
 | 5 | | | | | | |
 | 6 | | | | | | |
 | 7 | | | | | | |
