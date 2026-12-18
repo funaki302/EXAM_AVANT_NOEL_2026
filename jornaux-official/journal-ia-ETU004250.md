@@ -14,8 +14,8 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Mes modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | 11:50 | Gemini | Corriger la requete SQL pour verifier la disponibilite.  | gardée | aucun | jeu d'essai | d8bdd4d |
+| 2 | 12:44 | Gemini | Creer la fonction choisir dans src/Remise.php | gardée | aucun | | |
 | 3 | | | | | | | |
 | 4 | | | | | | | |
 | 5 | | | | | | | |

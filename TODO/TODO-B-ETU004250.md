@@ -91,14 +91,14 @@ git rev-parse --short HEAD
   WHERE LOWER(TRIM(email)) = :email AND statut = 'CONFIRMEE' AND depart <= :jour
   ```
 - [ ] Vérifier au 2026-12-18 : `rakoto@exemple.mg` donne **2** ; `faly@exemple.mg` donne **5** ; `  FALY@Exemple.mg ` donne **5** ; adresse inconnue donne **0**
-- [ ] Commit : `Comptage des séjours terminés d'un client`
+- [x] Commit : `Class Client creer`
 
 ### B2.2 Classe `src/Remise.php` : `choisir(int $nbNuits, int $sejoursTermines, bool $uneNuitHaute): array`
-- [ ] **R8, longue durée** : ≥ 14 nuits donne 15 % ; ≥ 7 nuits donne 10 % ; sinon 0
-- [ ] **R9, fidélité** : ≥ 5 séjours donne 8 % ; ≥ 2 séjours donne 5 % ; **0 si au moins une nuit est de haute saison** (non applicable)
-- [ ] **R10, non-cumul** : on garde la plus forte ; **en cas d'égalité, la longue durée**
-- [ ] Renvoie `['type' => 'longue durée' | 'fidélité' | null, 'pourcentage' => int]`
-- [ ] Montant : `Argent::arrondi($sousTotal, $pourcentage, 100)`
+- [x] **R8, longue durée** : ≥ 14 nuits donne 15 % ; ≥ 7 nuits donne 10 % ; sinon 0
+- [x] **R9, fidélité** : ≥ 5 séjours donne 8 % ; ≥ 2 séjours donne 5 % ; **0 si au moins une nuit est de haute saison** (non applicable)
+- [x] **R10, non-cumul** : on garde la plus forte ; **en cas d'égalité, la longue durée**
+- [x] Renvoie `['type' => 'longue durée' | 'fidélité' | nul, 'pourcentage' => int]`
+- [x] Montant : `Argent::arrondi($sousTotal, $pourcentage, 100)`
 - [ ] Commit : `Ajout des remises sans cumul`
 
 ### B2.3 Classe `src/Devis.php` : `calculer(PDO $db, array $demande, array $bungalow, string $jour): array`
