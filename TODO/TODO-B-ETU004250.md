@@ -67,14 +67,14 @@ git rev-parse --short HEAD
 | [x] | Ylang | 13 → 15/01/2027 | Refus : occupé (une nuit en commun) |
 | [x] | Ylang | 12 → 16/01/2027 | Refus : occupé |
 | [x] | Ylang | 16 → 18/01/2027 | Accepté (arrivée le jour d'un départ) |
-| [ ] | Vanille | 02 → 04/03/2027 | Refus : fermeture |
-| [ ] | Vanille | 27/02 → 01/03/2027 | Accepté (départ le jour de la fermeture) |
-| [ ] | Vanille | 08 → 10/03/2027 | Accepté (arrivée le jour de la réouverture) |
-| [ ] | Ylang | 13 → 15/01/2027 avec `ignorer` = id de Rasoa | Toujours occupé (Rakoto bloque encore la nuit du 13) |
+| [x] | Vanille | 02 → 04/03/2027 | Refus : fermeture |
+| [x] | Vanille | 27/02 → 01/03/2027 | Accepté (départ le jour de la fermeture) |
+| [x] | Vanille | 08 → 10/03/2027 | Accepté (arrivée le jour de la réouverture) |
+| [x] | Ylang | 13 → 15/01/2027 avec `ignorer` = id de Rasoa | Toujours occupé (Rakoto bloque encore la nuit du 13) |
 
 ### B1.4 Fin du niveau 1
 - [x] **Q2** dans `NOTES.md` : départ le matin, arrivée l'après-midi, donc aucune nuit commune (exemple : un client part le 14 à 10 h, le suivant arrive le 14 à 14 h)
-- [ ] Relire `Validation`, `Controle` et la route `/devis` (A) : remarque dans mon journal
+- [x] Relire `Validation`, `Controle` et la route `/devis` (A) : remarque dans mon journal
 - [x] 1 cas limite dans `NOTES.md` (par exemple une réservation annulée sur la même période ne bloque pas)
 
 ---
@@ -123,15 +123,15 @@ nuits → prix de chaque nuit → sous-total
 ### B2.4 Jeux d'essai du niveau 2 (2 adultes sauf indication)
 | ✓ | | Séjour, client | Nuits | Sous-total | Remise | Net | Taxe | Acompte |
 |---|---|---|---|---|---|---|---|---|
-| [ ] | A | Vanille 4 → 7/02/2027, inconnu | 3 | 612 000 | aucune | 612 000 | 12 000 | 184 000 |
-| [ ] | B | Vanille 8 → 15/02/2027, inconnu | 7 | 1 332 000 | durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
-| [ ] | C | idem B, `faly@exemple.mg` | 7 | 1 332 000 | durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
-| [ ] | D | Vanille 8 → 13/02/2027, faly, 3 ad. + 1 enf. | 5 | 936 000 | fidélité 8 % : 74 880 | 861 120 | 30 000 | 259 000 |
-| [ ] | D2 | Vanille 8 → 13/02/2027, `rakoto@exemple.mg` | 5 | 936 000 | fidélité 5 % : 46 800 | 889 200 | 20 000 | 267 000 |
-| [ ] | E | Vanille 13 → 18/07/2027, faly | 5 | 1 350 000 | aucune (haute saison) | 1 350 000 | 20 000 | 405 000 |
-| [ ] | F | Baobab 1 → 15/03/2027, inconnu | 14 | 3 700 000 | durée 15 % : 555 000 | 3 145 000 | 28 000 | 944 000 |
-| [ ] | G | Baobab 1 → 11/03/2027, inconnu, **jour 2027-02-26** | 10 | 2 600 000 | durée 10 % : 260 000 | 2 340 000 | 28 000 | 2 340 000 |
-| [ ] | H | Vanille 28/12/2027 → 3/01/2028, inconnu, 2 ad. + 2 enf. | 6 | 1 728 000 | aucune | 1 728 000 | 24 000 | 519 000 |
+| [x] | A | Vanille 4 → 7/02/2027, inconnu | 3 | 612 000 | aucune | 612 000 | 12 000 | 184 000 |
+| [x] | B | Vanille 8 → 15/02/2027, inconnu | 7 | 1 332 000 | durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
+| [x] | C | idem B, `faly@exemple.mg` | 7 | 1 332 000 | durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
+| [x] | D | Vanille 8 → 13/02/2027, faly, 3 ad. + 1 enf. | 5 | 936 000 | fidélité 8 % : 74 880 | 861 120 | 30 000 | 259 000 |
+| [x] | D2 | Vanille 8 → 13/02/2027, `rakoto@exemple.mg` | 5 | 936 000 | fidélité 5 % : 46 800 | 889 200 | 20 000 | 267 000 |
+| [x] | E | Vanille 13 → 18/07/2027, faly | 5 | 1 350 000 | aucune (haute saison) | 1 350 000 | 20 000 | 405 000 |
+| [x] | F | Baobab 1 → 15/03/2027, inconnu | 14 | 3 700 000 | durée 15 % : 555 000 | 3 145 000 | 28 000 | 944 000 |
+| [x] | G | Baobab 1 → 11/03/2027, inconnu, **jour 2027-02-26** | 10 | 2 600 000 | durée 10 % : 260 000 | 2 340 000 | 28 000 | 2 340 000 |
+| [x] | H | Vanille 28/12/2027 → 3/01/2028, inconnu, 2 ad. + 2 enf. | 6 | 1 728 000 | aucune | 1 728 000 | 24 000 | 519 000 |
 
 ### B2.5 Fin du niveau 2
 - [ ] **Q3** dans `NOTES.md` : C, la fidélité existe (8 %) mais est **écartée** par le non-cumul (R10, 10 % > 8 %) ; E, elle **n'existe pas** (R9, haute saison)
