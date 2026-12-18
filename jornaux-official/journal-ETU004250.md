@@ -11,7 +11,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 12:03 | 1 | Creation de la class Disponiblite | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
 | 4 | | | | | | |
