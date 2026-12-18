@@ -145,8 +145,8 @@ nuits → prix de chaque nuit → sous-total
 ## Partie B3 : niveau 3, réservation sûre (R15, R9) et `concurrence.php`
 
 ### B3.1 Classe `src/Reservation.php` : `reserver(PDO $db, array $demande, string $jour): array`
-- [ ] **Ne pas faire confiance aux champs cachés** : refaire **tous** les contrôles et **tout** le devis
-- [ ] Structure obligatoire :
+- [x] **Ne pas faire confiance aux champs cachés** : refaire **tous** les contrôles et **tout** le devis
+- [x] Structure obligatoire :
   ```php
   $db->exec('BEGIN IMMEDIATE');          // verrou d'écriture pris DÈS LE DÉBUT
   try {
@@ -162,8 +162,8 @@ nuits → prix de chaque nuit → sous-total
       throw $e;
   }
   ```
-- [ ] **Ne pas utiliser** `$db->beginTransaction()` : il fait un `BEGIN` simple, différé, sans verrou immédiat
-- [ ] Toute sortie (refus, succès, exception) ferme la transaction
+- [x] **Ne pas utiliser** `$db->beginTransaction()` : il fait un `BEGIN` simple, différé, sans verrou immédiat
+- [x] Toute sortie (refus, succès, exception) ferme la transaction
 - [ ] Commit : `Réservation dans une transaction verrouillée`
 
 ### B3.2 Route `POST /reserver`

@@ -8,6 +8,7 @@ use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Controle;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -77,7 +78,48 @@ Flight::route('POST /annuler/@id', function (string $id) {
     $ar = fn (int $n) => number_format($n, 0, ',', ' ') . ' Ar';
     page(['message' => ['type' => 'ok', 'texte' => "Réservation n° {$r['id']} annulée ({$r['jours']} jours avant l'arrivée) : "
         . "pénalité {$r['pourcentage']} % = {$ar($r['penalite'])}, remboursement {$ar($r['remboursement'])}, reste dû {$ar($r['reste_du'])}."]]);
+
 });
+
+
+Flight::route('POST /reserver', function () {
+    $db = Base::ouvrir();
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    $r = Reservation::reserver($db, $saisie, $jour);
+
+    if (!empty($r['erreurs'])) {
+        page([
+            'resultat' => [
+                'erreurs'    => $r['erreurs'],
+                'lignes'     => [],
+                'detail'     => [],
+                'reservable' => false,
+            ],
+            'message' => [
+                'type'  => 'erreur',
+                'texte' => 'La réservation n\'a pas pu être enregistrée.',
+            ],
+            'saisie' => $saisie,
+        ]);
+        return;
+    }
+
+    $acompteFormate = number_format((int) $r['devis']['acompte'], 0, ',', ' ') . ' Ar';
+
+    page([
+        'resultat' => $r['devis'],
+        'message'  => [
+            'type'  => 'ok',
+            'texte' => sprintf(
+                'Réservation n° %d enregistrée, acompte versé : %s.',
+                $r['id'],
+                $acompteFormate
+            ),
+        ],
+        'saisie' => $saisie,
+    ]);
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
