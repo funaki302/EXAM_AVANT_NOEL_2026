@@ -186,7 +186,7 @@ Haute saison : d'abord **réserver** Vanille du 10 au 15/08/2027, client inconnu
 Autres :
 - [ok] Annuler une réservation déjà annulée : refus
 - [ok] Annuler à la date du départ (ou après) : refus, séjour terminé
-- [ ] Après une annulation, recréer la même réservation : acceptée (contrôle avec B)
+- [ok] Après une annulation, recréer la même réservation : acceptée (contrôle avec B)
 
 ### A3.6 Questions et fin du niveau 3
 - [ok] **Q5** dans `NOTES.md` : 14/07 (coefficient 120, seuils normaux, 13 jours donc 30 %) contre 15/07 (coefficient 150, seuils doublés, 13 jours donc 70 %)

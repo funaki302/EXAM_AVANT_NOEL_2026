@@ -102,4 +102,12 @@ PS D:\ITU\S5\Web_avance_Mr_Rojo\flight_php\EXAM_AVANT_NOEL_2026>
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+**Symptôme :** au niveau 2, tout devis valide plantait avec une `TypeError` (« Argument #1 ($prixBase) must be of type int, string given »), alors que chaque classe fonctionnait seule.
+
+**Cause :** `Devis` appelait `Tarif::detail($arrivee, $depart, $prixBase)` alors que la méthode attend `detail($prixBase, $arrivee, $depart)` : les deux parties du binôme n'avaient pas relu le contrat de nommage au moment d'assembler leur code (commit `7925c30`).
+
+**Pourquoi c'est instructif :** grâce à `declare(strict_types=1)` et aux types des paramètres, PHP a refusé l'appel tout de suite ; sans eux, il aurait converti les valeurs en silence et calculé des prix faux, beaucoup plus difficiles à repérer.
+
+**Correction :** arguments remis dans l'ordre du contrat (commit `1b95362`), puis exemples A à H rejoués par la page : tous corrects.
+
+**Leçon :** se mettre d'accord sur les signatures avant de coder, et tester l'assemblage dès que les deux parties sont poussées, pas seulement chaque classe seule.
