@@ -134,11 +134,11 @@ nuits → prix de chaque nuit → sous-total
 | [x] | H | Vanille 28/12/2027 → 3/01/2028, inconnu, 2 ad. + 2 enf. | 6 | 1 728 000 | aucune | 1 728 000 | 24 000 | 519 000 |
 
 ### B2.5 Fin du niveau 2
-- [ ] **Q3** dans `NOTES.md` : C, la fidélité existe (8 %) mais est **écartée** par le non-cumul (R10, 10 % > 8 %) ; E, elle **n'existe pas** (R9, haute saison)
-- [ ] **Q4** dans `NOTES.md` : taxe limitée aux 7 premières nuits, donc 2 000 × 2 adultes × 7 = 28 000
+- [x] **Q3** dans `NOTES.md` : C, la fidélité existe (8 %) mais est **écartée** par le non-cumul (R10, 10 % > 8 %) ; E, elle **n'existe pas** (R9, haute saison)
+- [x] **Q4** dans `NOTES.md` : taxe limitée aux 7 premières nuits, donc 2 000 × 2 adultes × 7 = 28 000
 - [ ] Relire `Saison`, `Tarif` et `Argent` (A) : remarque dans mon journal
-- [ ] Poser l'étiquette **`niveau-2`** : `git tag niveau-2` puis `git push --tags`
-- [ ] 1 cas limite dans `NOTES.md` (par exemple un séjour 100 % basse saison pour un client fidèle : fidélité appliquée)
+- [x] Poser l'étiquette **`niveau-2`** : `git tag niveau-2` puis `git push --tags`
+- [x] 1 cas limite dans `NOTES.md` (par exemple un séjour 100 % basse saison pour un client fidèle : fidélité appliquée)
 
 ---
 
