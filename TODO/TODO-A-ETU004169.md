@@ -120,9 +120,9 @@ curl.exe -X POST http://localhost:8000/devis -d "id_bungalow=2&nom_client=Test&e
 - [ ] Commit : `Ajout du séjour minimal`
 
 ### A2.5 Route `/devis` complète (avec `Devis::calculer` de B)
-- [ ] Si aucun refus : `$devis = Devis::calculer($db, $d, $bungalow, $jour)`, puis `page(['saisie' => $d, 'resultat' => $devis])`
-- [ ] `resultat` contient `lignes` (nuits, sous-total, remise, net, taxe, total, acompte), `detail` et `'reservable' => true`
-- [ ] Contrôler avec B les exemples **A** à **H** de l'énoncé (tableau de la section 4)
+- [ok] Si aucun refus : `$devis = Devis::calculer($db, $d, $bungalow, $jour)`, puis `page(['saisie' => $d, 'resultat' => $devis])`
+- [ok] `resultat` contient `lignes` (nuits, sous-total, remise, net, taxe, total, acompte), `detail` et `'reservable' => true`
+- [ok] Contrôler avec B les exemples **A** à **H** de l'énoncé (tableau de la section 4) *(tous corrects par la page, après correction de l'ordre des arguments dans `Devis.php`)*
 - [ ] Commit : `Affichage du devis complet`
 
 ### A2.6 Fin du niveau 2

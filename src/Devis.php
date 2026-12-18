@@ -43,7 +43,7 @@ final class Devis
         $email   = (string) ($demande['email'] ?? '');
 
         // 1. Nuits, détail et sous-total
-        $detail = Tarif::detail($arrivee, $depart, (int)$bungalow['prix_base']);
+        $detail = Tarif::detail((int)$bungalow['prix_base'], $arrivee, $depart);
         $nbNuits = count($detail);
 
         $sousTotal = 0;
