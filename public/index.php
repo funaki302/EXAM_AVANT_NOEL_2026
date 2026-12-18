@@ -4,6 +4,7 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Controle;
 use Bungalows\Devis;
@@ -65,6 +66,17 @@ Flight::route('POST /devis', function () {
     }
     $devis = Devis::calculer($db, $saisie, Controle::bungalow($db, $saisie['id_bungalow']), $jour);
     page(['saisie' => $saisie, 'resultat' => $devis]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $r = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
+    if (isset($r['erreurs'])) {
+        page(['message' => ['type' => 'erreur', 'texte' => implode(' ', $r['erreurs'])]]);
+        return;
+    }
+    $ar = fn (int $n) => number_format($n, 0, ',', ' ') . ' Ar';
+    page(['message' => ['type' => 'ok', 'texte' => "Réservation n° {$r['id']} annulée ({$r['jours']} jours avant l'arrivée) : "
+        . "pénalité {$r['pourcentage']} % = {$ar($r['penalite'])}, remboursement {$ar($r['remboursement'])}, reste dû {$ar($r['reste_du'])}."]]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :

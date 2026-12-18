@@ -135,62 +135,62 @@ curl.exe -X POST http://localhost:8000/devis -d "id_bungalow=2&nom_client=Test&e
 ## Partie A3 : niveau 3, annulation (R13, R14) et route `/annuler/@id`
 
 ### A3.1 Table de décision dans `NOTES.md` (**avant de coder**)
-- [ ] Une ligne par palier et par saison :
+- [ok] Une ligne par palier et par saison :
   | Jours avant l'arrivée | Hors haute saison | Haute saison (seuils ×2) |
   |---|---|---|
   | ≥ 14 / ≥ 28 | 0 % | 0 % |
   | 7–13 / 14–27 | 30 % | 30 % |
   | 2–6 / 4–13 | 70 % | 70 % |
   | 0–1 / 0–3, ou négatif | 100 % | 100 % |
-- [ ] Choisir les cas de test à partir de cette table (une borne de chaque palier)
+- [ok] Choisir les cas de test à partir de cette table (une borne de chaque palier)
 - [ ] Commit : `Table de décision de l'annulation`
 
 ### A3.2 `Annulation::bareme(string $arrivee, string $jourAnnulation): int`
-- [ ] `$jours = Dates::ecartJours($jourAnnulation, $arrivee)` (négatif si l'arrivée est dépassée)
-- [ ] `$k = Saison::estHaute($arrivee) ? 2 : 1` : **seule la nuit d'arrivée** compte (R14)
-- [ ] `≥ 14k` donne 0, `≥ 7k` donne 30, `≥ 2k` donne 70, sinon 100
+- [ok] `$jours = Dates::ecartJours($jourAnnulation, $arrivee)` (négatif si l'arrivée est dépassée)
+- [ok] `$k = Saison::estHaute($arrivee) ? 2 : 1` : **seule la nuit d'arrivée** compte (R14)
+- [ok] `≥ 14k` donne 0, `≥ 7k` donne 30, `≥ 2k` donne 70, sinon 100
 
 ### A3.3 `Annulation::annuler(PDO $db, int $id, string $jour): array`
-- [ ] Lire la réservation (paramètre lié). Refus :
-  - [ ] réservation inconnue
-  - [ ] déjà `ANNULEE`
-  - [ ] `$jour >= $depart` : « séjour terminé »
-- [ ] `pénalité = Argent::arrondi($net, $pourcentage, 100)`
-- [ ] `remboursement = max(0, $verse - $penalite)` ; `reste dû = max(0, $penalite - $verse)`
-- [ ] `UPDATE reservation SET statut = 'ANNULEE', penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?` : **jamais de `DELETE`**
-- [ ] Renvoyer de quoi afficher : pourcentage, pénalité, remboursement, reste dû
+- [ok] Lire la réservation (paramètre lié). Refus :
+  - [ok] réservation inconnue
+  - [ok] déjà `ANNULEE`
+  - [ok] `$jour >= $depart` : « séjour terminé »
+- [ok] `pénalité = Argent::arrondi($net, $pourcentage, 100)`
+- [ok] `remboursement = max(0, $verse - $penalite)` ; `reste dû = max(0, $penalite - $verse)`
+- [ok] `UPDATE reservation SET statut = 'ANNULEE', penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?` : **jamais de `DELETE`**
+- [ok] Renvoyer de quoi afficher : pourcentage, pénalité, remboursement, reste dû
 - [ ] Commit : `Ajout de l'annulation avec pénalité`
 
 ### A3.4 Route `POST /annuler/@id`
-- [ ] `Flight::route('POST /annuler/@id', function ($id) { ... })` avec `$jour = jourDuFormulaire()`
-- [ ] Succès : `message` de type `ok` (« Annulation n° X : pénalité …, remboursement …, reste dû … »)
-- [ ] Refus : `message` de type `erreur`
+- [ok] `Flight::route('POST /annuler/@id', function ($id) { ... })` avec `$jour = jourDuFormulaire()`
+- [ok] Succès : `message` de type `ok` (« Annulation n° X : pénalité …, remboursement …, reste dû … »)
+- [ok] Refus : `message` de type `erreur`
 - [ ] Commit : `Ajout de la route d'annulation`
 
 ### A3.5 Jeux d'essai d'annulation (**base neuve** avant chaque essai : supprimer `data/bungalows.sqlite`)
 Rakoto, Ylang du 10 au 14/01/2027 (net 456 000, versé 137 000) :
 | ✓ | Date d'annulation | Jours | Pénalité | Remb. | Reste dû |
 |---|---|---|---|---|---|
-| [ ] | 2026-12-27 | 14 | 0 | 137 000 | 0 |
-| [ ] | 2027-01-03 | 7 | 136 800 | 200 | 0 |
-| [ ] | 2027-01-05 | 5 | 319 200 | 0 | 182 200 |
+| [ok] | 2026-12-27 | 14 | 0 | 137 000 | 0 |
+| [ok] | 2027-01-03 | 7 | 136 800 | 200 | 0 |
+| [ok] | 2027-01-05 | 5 | 319 200 | 0 | 182 200 |
 
 Haute saison : d'abord **réserver** Vanille du 10 au 15/08/2027, client inconnu, jour 2026-12-18 (net 1 458 000, taxe 20 000, acompte 438 000) :
 | ✓ | Date d'annulation | Jours | Pénalité | Remb. | Reste dû |
 |---|---|---|---|---|---|
-| [ ] | 2027-07-13 | 28 | 0 | 438 000 | 0 |
-| [ ] | 2027-07-28 | 13 | 1 020 600 | 0 | 582 600 |
-| [ ] | 2027-08-06 | 4 | 1 020 600 | 0 | 582 600 |
-| [ ] | 2027-08-07 | 3 | 1 458 000 | 0 | 1 020 000 |
+| [ok] | 2027-07-13 | 28 | 0 | 438 000 | 0 |
+| [ok] | 2027-07-28 | 13 | 1 020 600 | 0 | 582 600 |
+| [ok] | 2027-08-06 | 4 | 1 020 600 | 0 | 582 600 |
+| [ok] | 2027-08-07 | 3 | 1 458 000 | 0 | 1 020 000 |
 
 Autres :
-- [ ] Annuler une réservation déjà annulée : refus
-- [ ] Annuler à la date du départ (ou après) : refus, séjour terminé
+- [ok] Annuler une réservation déjà annulée : refus
+- [ok] Annuler à la date du départ (ou après) : refus, séjour terminé
 - [ ] Après une annulation, recréer la même réservation : acceptée (contrôle avec B)
 
 ### A3.6 Questions et fin du niveau 3
-- [ ] **Q5** dans `NOTES.md` : 14/07 (coefficient 120, seuils normaux, 13 jours donc 30 %) contre 15/07 (coefficient 150, seuils doublés, 13 jours donc 70 %)
-- [ ] **Q6** dans `NOTES.md` : un `DELETE` ferait perdre la pénalité, le remboursement, la date d'annulation, le montant versé et l'historique du client
+- [ok] **Q5** dans `NOTES.md` : 14/07 (coefficient 120, seuils normaux, 13 jours donc 30 %) contre 15/07 (coefficient 150, seuils doublés, 13 jours donc 70 %)
+- [ok] **Q6** dans `NOTES.md` : un `DELETE` ferait perdre la pénalité, le remboursement, la date d'annulation, le montant versé et l'historique du client
 - [ ] Relire `Reservation` et `concurrence.php` (B)
 - [ ] Poser l'étiquette **`niveau-3`** : `git tag niveau-3` puis `git push --tags`
 - [ ] Ajouter 1 cas limite dans `NOTES.md` (par exemple une annulation le jour de l'arrivée, ou après l'arrivée mais avant le départ, qui coûte 100 %)
