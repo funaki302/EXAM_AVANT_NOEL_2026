@@ -98,8 +98,8 @@ git rev-parse --short HEAD
 - [x] **R9, fidélité** : ≥ 5 séjours donne 8 % ; ≥ 2 séjours donne 5 % ; **0 si au moins une nuit est de haute saison** (non applicable)
 - [x] **R10, non-cumul** : on garde la plus forte ; **en cas d'égalité, la longue durée**
 - [x] Renvoie `['type' => 'longue durée' | 'fidélité' | nul, 'pourcentage' => int]`
-- [x] Montant : `Argent::arrondi($sousTotal, $pourcentage, 100)`
-- [ ] Commit : `Ajout des remises sans cumul`
+- [ ] Montant : `Argent::arrondi($sousTotal, $pourcentage, 100)`
+- [x] Commit : `Ajout des remises sans cumul`
 
 ### B2.3 Classe `src/Devis.php` : `calculer(PDO $db, array $demande, array $bungalow, string $jour): array`
 Ordre de calcul :
@@ -108,16 +108,16 @@ nuits → prix de chaque nuit → sous-total
       → remise de durée ? remise de fidélité (sauf haute saison) ? → la plus forte
       → net → taxe → total → acompte
 ```
-- [ ] `detail = Tarif::detail(...)`, `sousTotal = somme des prix`
-- [ ] `uneNuitHaute` : au moins une nuit avec `Saison::estHaute`
-- [ ] `net = sousTotal - remise`
-- [ ] **R11, taxe** : `2000 * adultes * min(nbNuits, 7)` : les enfants ne paient pas, la taxe n'est jamais remisée
-- [ ] `total = net + taxe`
-- [ ] **R12, acompte** :
-  - [ ] si `Dates::ecartJours($jour, $arrivee) < 7` : acompte = **net entier**
-  - [ ] sinon : `intdiv($net * 30 + 99999, 100000) * 1000` (30 %, arrondi au millier **supérieur**), puis `min(…, $net)`
-- [ ] Renvoyer le format attendu par la vue : `lignes` (paires libellé / valeur ; les entiers s'affichent en Ar), `detail`, `reservable => true`, plus `net`, `taxe` et `acompte` en clair pour `Reservation`
-- [ ] **Aucun `float`**
+- [x] `detail = Tarif::detail(...)`, `sousTotal = somme des prix`
+- [x] `uneNuitHaute` : au moins une nuit avec `Saison::estHaute`
+- [x] `net = sousTotal - remise`
+- [x] **R11, taxe** : `2000 * adultes * min(nbNuits, 7)` : les enfants ne paient pas, la taxe n'est jamais remisée
+- [x] `total = net + taxe`
+- [x] **R12, acompte** :
+  - [x] si `Dates::ecartJours($jour, $arrivee) < 7` : acompte = **net entier**
+  - [x] sinon : `intdiv($net * 30 + 99999, 100000) * 1000` (30 %, arrondi au millier **supérieur**), puis `min(…, $net)`
+- [x] Renvoyer le format attendu par la vue : `lignes` (paires libellé / valeur ; les entiers s'affichent en Ar), `detail`, `reservable => true`, plus `net`, `taxe` et `acompte` en clair pour `Reservation`
+- [x] **Aucun `float`**
 - [ ] Commits : `Calcul de la taxe de séjour`, `Calcul de l'acompte`, `Assemblage du devis`
 
 ### B2.4 Jeux d'essai du niveau 2 (2 adultes sauf indication)
