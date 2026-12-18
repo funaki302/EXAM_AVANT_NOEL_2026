@@ -17,7 +17,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | 4 | 12:43 | 2 | Creation de src/Remise.php | 60832cf | | |
 | 5 | 13:04 | 2 | Creation de src/Devis.php | 7925c30 | | |
 | 6 | 14:02 | 2 | Remplir Notes.md, journal | 6df9b90 | | |
-| 7 | | | | | | |
+| 7 | 14:20 | 3 | Creation de src/Reservation.php -> verrouillée transaction | | | |
 | 8 | | | | | | |
 | 9 | | | | | | |
 | 10 | | | | | | |
