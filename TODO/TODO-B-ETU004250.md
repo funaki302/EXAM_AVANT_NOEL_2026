@@ -13,25 +13,25 @@
 
 ## Partie B0 : préparation
 
-- [ ] **B0.1** Accepter l'invitation au dépôt, `git clone`, `composer install`, lancer `php -S localhost:8000 -t public`
-- [ ] **B0.2** Configurer mon compte : `git config user.name "…"` et `git config user.email "…"`
-- [ ] **B0.3** Valider avec A le **contrat de nommage** (commun, partie 1)
-- [ ] **B0.4** Récupérer mes journaux (préparés dans `jornaux-official/`) et les remplir au fil du travail
+- [x] **B0.1** Accepter l'invitation au dépôt, `git clone`, `composer install`, lancer `php -S localhost:8000 -t public`
+- [x] **B0.2** Configurer mon compte : `git config user.name "…"` et `git config user.email "…"`
+- [x] **B0.3** Valider avec A le **contrat de nommage** (commun, partie 1)
+- [x] **B0.4** Récupérer mes journaux (préparés dans `jornaux-official/`) et les remplir au fil du travail
 
 ---
 
 ## Partie B1 : niveau 1, disponibilité (R2)
 
 ### B1.1 Sur papier, avant de coder
-- [ ] Remplir le tableau de l'énoncé :
+- [x] Remplir le tableau de l'énoncé :
   | Période 1 | Période 2 | Chevauchement ? |
   |---|---|---|
   | 10 → 14 janv. | 14 → 16 janv. | non |
   | 10 → 14 janv. | 13 → 15 janv. | oui |
   | 10 → 20 janv. | 12 → 13 janv. | oui |
   | 10 → 12 janv. | 10 → 12 janv. | oui |
-- [ ] Dessiner les deux segments, puis écrire la condition : `arrivee1 < depart2 ET arrivee2 < depart1` (**strict**, jamais `<=`)
-- [ ] **Q1** dans `NOTES.md`
+- [x] Dessiner les deux segments, puis écrire la condition : `arrivee1 < depart2 ET arrivee2 < depart1` (**strict**, jamais `<=`)
+- [x] **Q1** dans `NOTES.md`
 - [ ] Commit : `Condition de chevauchement de deux périodes`
 
 ### B1.2 Classe `src/Disponibilite.php`
