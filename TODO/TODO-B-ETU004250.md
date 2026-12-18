@@ -164,10 +164,10 @@ nuits → prix de chaque nuit → sous-total
   ```
 - [x] **Ne pas utiliser** `$db->beginTransaction()` : il fait un `BEGIN` simple, différé, sans verrou immédiat
 - [x] Toute sortie (refus, succès, exception) ferme la transaction
-- [ ] Commit : `Réservation dans une transaction verrouillée`
+- [x] Commit : `Réservation dans une transaction verrouillée`
 
 ### B3.2 Route `POST /reserver`
-- [ ] `$r = Reservation::reserver(Base::ouvrir(), demande(), jourDuFormulaire());`
+- [x] `$r = Reservation::reserver(Base::ouvrir(), demande(), jourDuFormulaire());`
 - [x] Succès : `message` de type `ok` (« Réservation n° X enregistrée, acompte versé : … »). La réservation apparaît dans la liste.
 - [x] Refus : `message` de type `erreur`, ou `resultat['erreurs']`, avec la saisie réaffichée
 - [x] Commit : `Ajout de la route de réservation`
@@ -193,7 +193,7 @@ nuits → prix de chaque nuit → sous-total
 - [x] **Q7** dans `NOTES.md` : séquence `C1 vérifie → C2 vérifie → C1 insère → C2 insère` ; avec `BEGIN IMMEDIATE`, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
 - [x] Relire `Annulation` et la route `/annuler` (A) : remarque dans mon journal
 - [ ] A pose l'étiquette `niveau-3`
-- [ ] 1 cas limite dans `NOTES.md` (par exemple une exception au milieu de l'insertion : `ROLLBACK`, la base n'est pas bloquée)
+- [x] 1 cas limite dans `NOTES.md` (par exemple une exception au milieu de l'insertion : `ROLLBACK`, la base n'est pas bloquée)
 
 ---
 
