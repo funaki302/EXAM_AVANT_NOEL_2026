@@ -51,8 +51,8 @@
 - [x] Les fermetures bloquent avec **les mêmes bornes** (`fin` exclu)
 - [x] `$ignorer` permet d'exclure une réservation précise (utile pour modifier un séjour)
 - [x] `estLibre(...): bool`, qui renvoie `conflits(...) === 0`
-- [ ] Pousser et prévenir A : il l'appelle dans `Controle::demande`
-- [ ] Commits : `Requête de disponibilité sur les réservations confirmées`, `Prise en compte des fermetures`
+- [x] Pousser et prévenir A : il l'appelle dans `Controle::demande`
+- [x] Commits : `Class Disponibilite fait`
 
 ### B1.3 Jeux d'essai de disponibilité
 | ✓ | Bungalow | Séjour | Attendu |

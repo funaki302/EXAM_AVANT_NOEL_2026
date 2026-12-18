@@ -45,7 +45,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
   arrivee1  arrivee2 < depart1       depart2
 
-2. 
+2. La disponibilité doit accepter une arrivée le jour d'un départ parce que : départ le matin, arrivée l'après-midi, donc aucune nuit commune (exemple : un client part le 14 à 10 h, le suivant arrive le 14 à 14 h)
 
 ## Bogue le plus instructif
 
