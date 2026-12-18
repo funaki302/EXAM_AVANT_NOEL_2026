@@ -199,10 +199,10 @@ Autres :
 
 ## Partie A4 : Bonus A, prochaine arrivée libre
 
-- [ ] `Disponibilite::prochaineArrivee(PDO $db, int $idBungalow, int $nbNuits, string $debut): ?string` (à convenir avec B, c'est sa classe), ou une classe `Recherche` à moi
-- [ ] Boucle sur les dates d'arrivée de `$debut` à `$debut + 365 jours`. Pour chacune, `estLibre($arrivee, $arrivee + $nbNuits)`. Renvoyer la première date libre, sinon `null` (« aucune »).
-- [ ] Ajouter un petit formulaire dans `accueil.php` et une route `POST /recherche`
-- [ ] Essais : Ylang, 2 nuits, à partir du 2027-01-10, donne **2027-01-16** ; Vanille, 3 nuits, à partir du 2027-03-01, donne **2027-03-08**
+- [ok] Classe `Recherche` à moi : `prochaineArrivee(PDO $db, int $idBungalow, int $nbNuits, string $debut, string $jour): array` (réutilise `Disponibilite::estLibre`, sans toucher au fichier de Coralie)
+- [ok] Boucle sur les dates d'arrivée de `$debut` à `$debut + 365 jours`. Pour chacune, `estLibre($arrivee, $arrivee + $nbNuits)`. Renvoyer la première date libre, sinon `null` (« aucune »).
+- [ok] Ajouter un petit formulaire dans `accueil.php` et une route `POST /recherche`
+- [ok] Essais : Ylang, 2 nuits, à partir du 2027-01-10, donne **2027-01-16** ; Vanille, 3 nuits, à partir du 2027-03-01, donne **2027-03-08**
 - [ ] Commit : `Bonus A : recherche de la prochaine arrivée libre`
 
 ---
