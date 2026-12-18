@@ -29,7 +29,22 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. Condition : arrivee1 < depart2 ET arrivee2 < depart1
+
+- Cas sans chevauchement (P1 finit avant P2) :
+
+  [----P1----]
+             [----P2----]
+
+  arrivee1  depart1 <= arrivee2    depart2
+
+- Cas avec chevauchement :
+
+  [------P1------]
+              [------P2------]
+
+  arrivee1  arrivee2 < depart1       depart2
+
 2. 
 
 ## Bogue le plus instructif
