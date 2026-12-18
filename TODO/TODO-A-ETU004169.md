@@ -13,64 +13,64 @@
 
 ## Partie A0 : préparation
 
-- [ ] **A0.1** Créer le dépôt public, ajouter Coralie, pousser `main` (voir le commun, partie 0).
-- [ ] **A0.2** Valider avec B le **contrat de nommage** (commun, partie 1).
-- [ ] **A0.3** Copier les modèles de journaux (déjà préparés dans `jornaux-official/`) et les remplir au fil du travail.
+- [ok] **A0.1** Créer le dépôt public, ajouter Coralie, pousser `main` (voir le commun, partie 0).
+- [ok] **A0.2** Valider avec B le **contrat de nommage** (commun, partie 1).
+- [ok] **A0.3** Copier les modèles de journaux (déjà préparés dans `jornaux-official/`) et les remplir au fil du travail.
 
 ---
 
 ## Partie A1 : niveau 1, validation de la demande (R1, R3, R4) et route `/devis`
 
 ### A1.1 Classe `src/Argent.php` (petite, mais à pousser en premier : B en a besoin)
-- [ ] `Argent::arrondi(int $valeur, int $pourcentage, int $diviseur): int`, qui renvoie `intdiv($valeur * $pourcentage + intdiv($diviseur, 2), $diviseur)`
-- [ ] Vérifier à la main : `arrondi(180000, 12000, 10000)` donne `216000` ; `arrondi(456000, 30, 100)` donne `136800`
-- [ ] Commit : `Ajout de l'arrondi entier des montants`
+- [ok] `Argent::arrondi(int $valeur, int $pourcentage, int $diviseur): int`, qui renvoie `intdiv($valeur * $pourcentage + intdiv($diviseur, 2), $diviseur)`
+- [ok] Vérifier à la main : `arrondi(180000, 12000, 10000)` donne `216000` ; `arrondi(456000, 30, 100)` donne `136800`
+- [ok] Commit : `Ajout de l'arrondi entier des montants`
 
 ### A1.2 Classe `src/Validation.php` : `verifier(array $demande, ?array $bungalow, string $jour): array`
 Ordre **imposé** (énoncé, section 2.4) :
-- [ ] **Bungalow inexistant** (`$bungalow === null`) : refus « Bungalow inconnu »
-- [ ] **R1 : dates**
-  - [ ] `Dates::lire($arrivee) === null` ou `Dates::lire($depart) === null` : « Date invalide »
-  - [ ] Si une date est invalide, **renvoyer uniquement ce refus** (`return` immédiat)
-  - [ ] `2027-2-5` est refusée (déjà géré par `Dates::lire`, à tester quand même)
-  - [ ] Arrivée dans le passé : `$arrivee < $jour`. Arriver **le jour même** est permis.
-  - [ ] Départ pas strictement après l'arrivée : `$depart <= $arrivee`
-  - [ ] Après un refus « passé » ou « départ ≤ arrivée », ne pas calculer les nuits (elles seraient négatives) : `return` aussi
-- [ ] **R4 : durée et adultes** (refus qui **s'additionnent** avec R3)
-  - [ ] Nombre de nuits `Dates::ecartJours($arrivee, $depart) > 30` : « Séjour de plus de 30 nuits »
-  - [ ] `$adultes < 1` : « Il faut au moins un adulte »
-- [ ] **R3 : capacité**
-  - [ ] Places = `$adultes + intdiv($enfants + 1, 2)` (arrondi supérieur de enfants/2, en entiers)
-  - [ ] Places > `$bungalow['capacite']` : « Capacité dépassée : X places pour Y »
-  - [ ] Nombres négatifs (`enfants = -1`) : à décider et noter comme cas limite dans `NOTES.md`
-- [ ] Commit (au moins un par règle) : `Ajout de la validation des dates`, `Ajout du contrôle de capacité et d'adulte`
+- [ok] **Bungalow inexistant** (`$bungalow === null`) : refus « Bungalow inconnu »
+- [ok] **R1 : dates**
+  - [ok] `Dates::lire($arrivee) === null` ou `Dates::lire($depart) === null` : « Date invalide »
+  - [ok] Si une date est invalide, **renvoyer uniquement ce refus** (`return` immédiat)
+  - [ok] `2027-2-5` est refusée (déjà géré par `Dates::lire`, à tester quand même)
+  - [ok] Arrivée dans le passé : `$arrivee < $jour`. Arriver **le jour même** est permis.
+  - [ok] Départ pas strictement après l'arrivée : `$depart <= $arrivee`
+  - [ok] Après un refus « passé » ou « départ ≤ arrivée », ne pas calculer les nuits (elles seraient négatives) : `return` aussi
+- [ok] **R4 : durée et adultes** (refus qui **s'additionnent** avec R3)
+  - [ok] Nombre de nuits `Dates::ecartJours($arrivee, $depart) > 30` : « Séjour de plus de 30 nuits »
+  - [ok] `$adultes < 1` : « Il faut au moins un adulte »
+- [ok] **R3 : capacité**
+  - [ok] Places = `$adultes + intdiv($enfants + 1, 2)` (arrondi supérieur de enfants/2, en entiers)
+  - [ok] Places > `$bungalow['capacite']` : « Capacité dépassée : X places pour Y »
+  - [ok] Nombres négatifs (`enfants = -1`) : refus « Nombre d'enfants invalide », noté dans `NOTES.md` (cas limite n° 2)
+- [ok] Commit (au moins un par règle) : `Ajout de la validation des dates`, `Ajout du contrôle de capacité et d'adulte`
 
 ### A1.3 Classe `src/Controle.php` : `demande(PDO $db, array $demande, string $jour): array`
-- [ ] Charger le bungalow (`SELECT * FROM bungalow WHERE id = ?`, paramètre lié)
-- [ ] Appeler `Validation::verifier`. S'il y a des refus, les renvoyer **sans** contrôler R2 ni R7
-- [ ] Si la demande est valide : appeler `Disponibilite::estLibre` (classe de B). Si c'est occupé : « Bungalow occupé sur cette période »
-- [ ] Prévoir la place pour R7 (ajoutée en A2.4) : R7 et R2 peuvent s'afficher **ensemble**
-- [ ] Méthode réutilisée par B dans `/reserver` : ne rien y afficher, seulement renvoyer les refus
+- [ok] Charger le bungalow (`SELECT * FROM bungalow WHERE id = ?`, paramètre lié)
+- [ok] Appeler `Validation::verifier`. S'il y a des refus, les renvoyer **sans** contrôler R2 ni R7
+- [ok] Si la demande est valide : appeler `Disponibilite::estLibre` (classe de B). Si c'est occupé : « Bungalow occupé sur cette période »
+- [ok] Prévoir la place pour R7 (ajoutée en A2.4) : R7 et R2 peuvent s'afficher **ensemble**
+- [ok] Méthode réutilisée par B dans `/reserver` : ne rien y afficher, seulement renvoyer les refus
 
 ### A1.4 Route `POST /devis` dans `public/index.php`
-- [ ] `$d = demande(); $jour = jourDuFormulaire(); $refus = Controle::demande(Base::ouvrir(), $d, $jour);`
-- [ ] En cas de refus : `page(['saisie' => $d, 'resultat' => ['erreurs' => $refus, 'reservable' => false]])`
-- [ ] Sinon (niveau 1) : `page(['saisie' => $d, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable']])`
-- [ ] La route fait **5 lignes au plus**, sans aucune règle dedans
-- [ ] Commit : `Ajout de la route de devis et de l'affichage des refus`
+- [ok] `$d = demande(); $jour = jourDuFormulaire(); $refus = Controle::demande(Base::ouvrir(), $d, $jour);`
+- [ok] En cas de refus : `page(['saisie' => $d, 'resultat' => ['erreurs' => $refus, 'reservable' => false]])`
+- [ok] Sinon (niveau 1) : `page(['saisie' => $d, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable']])`
+- [ok] La route fait **5 lignes au plus**, sans aucune règle dedans
+- [ok] Commit : `Ajout de la route de devis et de l'affichage des refus`
 
 ### A1.5 Jeux d'essai du niveau 1 (à rejouer tous, résultat noté dans le journal)
 | ✓ | Bungalow | Séjour | Ad./enf. | Attendu |
 |---|---|---|---|---|
-| [ ] | Ylang | 10 → 13/02/2027 | 2 / 1 | Refus : capacité 3 pour 2 |
-| [ ] | Vanille | 10 → 13/02/2027 | 2 / 4 | Accepté |
-| [ ] | Vanille | 10 → 13/02/2027 | 2 / 5 | Refus : capacité 5 pour 4 |
-| [ ] | Vanille | 10 → 13/02/2027 | 0 / 1 | Refus : au moins un adulte |
-| [ ] | Vanille | 30/02 → 04/03/2027 | 2 / 0 | Refus : date invalide (seul refus affiché) |
-| [ ] | Vanille | 10 → 10/02/2027 | 2 / 0 | Refus : départ pas après l'arrivée |
-| [ ] | Vanille | 10/02 → 13/03/2027 | 2 / 0 | Refus : plus de 30 nuits |
-| [ ] | Ylang | 10 → 12/12/2026 | 2 / 0 | Refus : arrivée dans le passé |
-| [ ] | Bungalow 99 | 10 → 13/02/2027 | 2 / 0 | Refus : bungalow inconnu |
+| [ok] | Ylang | 10 → 13/02/2027 | 2 / 1 | Refus : capacité 3 pour 2 |
+| [ok] | Vanille | 10 → 13/02/2027 | 2 / 4 | Accepté |
+| [ok] | Vanille | 10 → 13/02/2027 | 2 / 5 | Refus : capacité 5 pour 4 |
+| [ok] | Vanille | 10 → 13/02/2027 | 0 / 1 | Refus : au moins un adulte |
+| [ok] | Vanille | 30/02 → 04/03/2027 | 2 / 0 | Refus : date invalide (seul refus affiché) |
+| [ok] | Vanille | 10 → 10/02/2027 | 2 / 0 | Refus : départ pas après l'arrivée |
+| [ok] | Vanille | 10/02 → 13/03/2027 | 2 / 0 | Refus : plus de 30 nuits |
+| [ok] | Ylang | 10 → 12/12/2026 | 2 / 0 | Refus : arrivée dans le passé |
+| [ok] | Bungalow 99 | 10 → 13/02/2027 | 2 / 0 | Refus : bungalow inconnu |
 
 Test de la date invalide avec `curl` (dans PowerShell, écrire `curl.exe`) :
 ```
@@ -78,9 +78,9 @@ curl.exe -X POST http://localhost:8000/devis -d "id_bungalow=2&nom_client=Test&e
 ```
 
 ### A1.6 Fin du niveau 1
-- [ ] Relire `Disponibilite` (B) : remarque dans mon journal, partie « Relectures croisées »
-- [ ] Poser l'étiquette **`niveau-1`** : `git tag niveau-1` puis `git push --tags`
-- [ ] Noter dans `NOTES.md` au moins 1 cas limite (par exemple le 29 février 2028, année bissextile, accepté)
+- [ok] Relire `Disponibilite` (B) : remarque dans mon journal, partie « Relectures croisées »
+- [ok] Poser l'étiquette **`niveau-1`** : `git tag niveau-1` puis `git push --tags`
+- [ok] Noter dans `NOTES.md` au moins 1 cas limite *(4 cas limites écrits : n° 2 à 5)*
 
 ---
 
@@ -89,34 +89,34 @@ curl.exe -X POST http://localhost:8000/devis -d "id_bungalow=2&nom_client=Test&e
 > B utilise mes méthodes : **pousser `Saison` et `Tarif` en premier**, puis prévenir Coralie.
 
 ### A2.1 Classe `src/Saison.php`
-- [ ] `coefficient(string $nuit): int`, en comparant le texte `MM-JJ = substr($nuit, 5)` :
-  - [ ] **150** si `07-15 ≤ md ≤ 09-15`, **ou** `md ≥ 12-15`, **ou** `md ≤ 01-05`
-  - [ ] **120** si `05-01 ≤ md ≤ 07-14`, **ou** `09-16 ≤ md ≤ 11-30`
-  - [ ] **100** dans les autres cas
-- [ ] `estHaute(string $nuit): bool`
-- [ ] Tester les bornes : 05/01 (150), 06/01 (100), 30/04 (100), 01/05 (120), 14/07 (120), 15/07 (150), 15/09 (150), 16/09 (120), 30/11 (120), 01/12 (100), 14/12 (100), 15/12 (150)
-- [ ] Commit : `Ajout des coefficients de saison`
+- [ok] `coefficient(string $nuit): int`, en comparant le texte `MM-JJ = substr($nuit, 5)` :
+  - [ok] **150** si `07-15 ≤ md ≤ 09-15`, **ou** `md ≥ 12-15`, **ou** `md ≤ 01-05`
+  - [ok] **120** si `05-01 ≤ md ≤ 07-14`, **ou** `09-16 ≤ md ≤ 11-30`
+  - [ok] **100** dans les autres cas
+- [ok] `estHaute(string $nuit): bool`
+- [ok] Tester les bornes : 05/01 (150), 06/01 (100), 30/04 (100), 01/05 (120), 14/07 (120), 15/07 (150), 15/09 (150), 16/09 (120), 30/11 (120), 01/12 (100), 14/12 (100), 15/12 (150)
+- [ok] Commit : `Ajout des coefficients de saison`
 
 ### A2.2 Classe `src/Tarif.php` : prix d'une nuit (R6)
-- [ ] Week-end : `Dates::lire($nuit)->format('N')` vaut `5` (vendredi) ou `6` (samedi), donc 120, sinon 100
-- [ ] `prixNuit($base, $nuit) = Argent::arrondi($base, Saison::coefficient($nuit) * $weekend, 10000)`
-- [ ] **Aucun `float`**, aucun `round()`
-- [ ] Vérifier (Vanille, 180 000) : jeudi 04/02/2027 donne **180 000** ; vendredi 05/02/2027 donne **216 000** ; vendredi 16/07/2027 donne **324 000**
-- [ ] Commit : `Ajout du prix d'une nuit avec saison et week-end`
+- [ok] Week-end : `Dates::lire($nuit)->format('N')` vaut `5` (vendredi) ou `6` (samedi), donc 120, sinon 100
+- [ok] `prixNuit($base, $nuit) = Argent::arrondi($base, Saison::coefficient($nuit) * $weekend, 10000)`
+- [ok] **Aucun `float`**, aucun `round()`
+- [ok] Vérifier (Vanille, 180 000) : jeudi 04/02/2027 donne **180 000** ; vendredi 05/02/2027 donne **216 000** ; vendredi 16/07/2027 donne **324 000**
+- [ok] Commit : `Ajout du prix d'une nuit avec saison et week-end`
 
 ### A2.3 `Tarif::detail(int $prixBase, string $arrivee, string $depart): array`
-- [ ] Boucle sur `Dates::nuits($arrivee, $depart)` et renvoie `[[nuit, prix], ...]` (format attendu par la vue)
-- [ ] Contrôle : Vanille du 4 au 7 février 2027 donne 3 nuits et un sous-total de **612 000**
+- [ok] Boucle sur `Dates::nuits($arrivee, $depart)` et renvoie `[[nuit, prix], ...]` (format attendu par la vue)
+- [ok] Contrôle : Vanille du 4 au 7 février 2027 donne 3 nuits et un sous-total de **612 000**
 
 ### A2.4 `Tarif::sejourMinimal(array $nuits): int` (R7)
-- [ ] **5** si **au moins une** nuit a `md` entre `12-24` et `12-31`, ou vaut `01-01`
-- [ ] Sinon **3** si au moins une nuit est de haute saison
-- [ ] Sinon **1**
-- [ ] Ajouter le contrôle dans `Controle::demande` : si `count($nuits) < minimum`, refus « Séjour minimal : N nuits ». Contrôlé **seulement si la demande est valide**, et affichable **en même temps** que R2.
-- [ ] Essais (Vanille, client inconnu) :
-  - [ ] 24 → 27/12/2027 : refus (5 nuits minimum)
-  - [ ] 14 → 16/07/2027 : refus (3 nuits minimum, la nuit du 15 est de haute saison)
-  - [ ] 20 → 23/12/2027 : accepté
+- [ok] **5** si **au moins une** nuit a `md` entre `12-24` et `12-31`, ou vaut `01-01`
+- [ok] Sinon **3** si au moins une nuit est de haute saison
+- [ok] Sinon **1**
+- [ok] Ajouter le contrôle dans `Controle::demande` : si `count($nuits) < minimum`, refus « Séjour minimal : N nuits ». Contrôlé **seulement si la demande est valide**, et affichable **en même temps** que R2.
+- [ok] Essais (Vanille, client inconnu) :
+  - [ok] 24 → 27/12/2027 : refus (5 nuits minimum)
+  - [ok] 14 → 16/07/2027 : refus (3 nuits minimum, la nuit du 15 est de haute saison)
+  - [ok] 20 → 23/12/2027 : accepté *(les 3 nuits sont en haute saison : minimum 3, exactement atteint)*
 - [ ] Commit : `Ajout du séjour minimal`
 
 ### A2.5 Route `/devis` complète (avec `Devis::calculer` de B)

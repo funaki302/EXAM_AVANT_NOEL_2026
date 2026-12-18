@@ -14,8 +14,8 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Mes modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | 11h50 | Antigravity (Gemini) | Écrire les classes Argent, Validation, Controle et la route POST /devis (niveau 1, R1, R3, R4) | Gardée | Aucune | 10 refus du niveau 1 testés avec curl, dont le 30 février et le bungalow 99 | `c441c79`, `54ac1de`, `21fdba6` |
+| 2 | 12h25 | Antigravity (Gemini) | Écrire Saison, Tarif (prix d'une nuit, détail, séjour minimal) et le refus R7 dans Controle (R5, R6, R7) | Gardée | Aucune | Bornes des saisons, prix 180 000 / 216 000 / 324 000, sous-totaux A à H, séjours minimaux 24→27/12, 14→16/07, 20→23/12 | `816dadb`, `0e7f39d`, `ff0f898` |
 | 3 | | | | | | | |
 | 4 | | | | | | | |
 | 5 | | | | | | | |
