@@ -1,0 +1,224 @@
+# TODO de la personne B : SANORANA Coralie (ETU004250)
+
+**Binôme :** RAFANOMEZANTSOA Funaki Live (A, ETU004169), voir [TODO-A-ETU004169.md](TODO-A-ETU004169.md)
+**Fichier commun :** [TODO-commun.md](TODO-commun.md) (contrat de nommage, relectures, livraison)
+
+**Mes règles :** R2 (niveau 1), R8 à R12 (niveau 2), R9 et R15 (niveau 3), Bonus B
+**Mes routes et fichiers :** `POST /reserver`, `concurrence.php`, `bonus-declencheur.sql`
+
+> Après chaque tâche : commit, push, puis une ligne dans mon journal (hash, jeu d'essai vérifié). Si l'IA a servi : une ligne dans mon journal IA.
+> Date du jour simulée pour tous les essais : **2026-12-18**, sauf indication contraire.
+
+---
+
+## Partie B0 : préparation
+
+- [ ] **B0.1** Accepter l'invitation au dépôt, `git clone`, `composer install`, lancer `php -S localhost:8000 -t public`
+- [ ] **B0.2** Configurer mon compte : `git config user.name "…"` et `git config user.email "…"`
+- [ ] **B0.3** Valider avec A le **contrat de nommage** (commun, partie 1)
+- [ ] **B0.4** Récupérer mes journaux (préparés dans `jornaux-official/`) et les remplir au fil du travail
+
+---
+
+## Partie B1 : niveau 1, disponibilité (R2)
+
+### B1.1 Sur papier, avant de coder
+- [ ] Remplir le tableau de l'énoncé :
+  | Période 1 | Période 2 | Chevauchement ? |
+  |---|---|---|
+  | 10 → 14 janv. | 14 → 16 janv. | non |
+  | 10 → 14 janv. | 13 → 15 janv. | oui |
+  | 10 → 20 janv. | 12 → 13 janv. | oui |
+  | 10 → 12 janv. | 10 → 12 janv. | oui |
+- [ ] Dessiner les deux segments, puis écrire la condition : `arrivee1 < depart2 ET arrivee2 < depart1` (**strict**, jamais `<=`)
+- [ ] **Q1** dans `NOTES.md`
+- [ ] Commit : `Condition de chevauchement de deux périodes`
+
+### B1.2 Classe `src/Disponibilite.php`
+- [ ] `conflits(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): int`
+- [ ] **Une seule requête SQL** avec des paramètres liés, **sans boucle PHP** sur les réservations :
+  ```sql
+  SELECT
+    (SELECT COUNT(*) FROM reservation
+      WHERE id_bungalow = :b1 AND statut = 'CONFIRMEE'
+        AND arrivee < :dep1 AND depart > :arr1
+        AND (:ign1 IS NULL OR id <> :ign2))
+  + (SELECT COUNT(*) FROM fermeture
+      WHERE id_bungalow = :b2 AND debut < :dep2 AND fin > :arr2) AS n
+  ```
+  (des noms de paramètres distincts évitent les problèmes de paramètre réutilisé avec PDO)
+- [ ] Seules les réservations **`CONFIRMEE`** bloquent. Une réservation annulée ne bloque plus.
+- [ ] Les fermetures bloquent avec **les mêmes bornes** (`fin` exclu)
+- [ ] `$ignorer` permet d'exclure une réservation précise (utile pour modifier un séjour)
+- [ ] `estLibre(...): bool`, qui renvoie `conflits(...) === 0`
+- [ ] Pousser et prévenir A : il l'appelle dans `Controle::demande`
+- [ ] Commits : `Requête de disponibilité sur les réservations confirmées`, `Prise en compte des fermetures`
+
+### B1.3 Jeux d'essai de disponibilité
+| ✓ | Bungalow | Séjour | Attendu |
+|---|---|---|---|
+| [ ] | Ylang | 14 → 16/01/2027 | Refus : occupé (Rasoa Miora) |
+| [ ] | Ylang | 13 → 15/01/2027 | Refus : occupé (une nuit en commun) |
+| [ ] | Ylang | 12 → 16/01/2027 | Refus : occupé |
+| [ ] | Ylang | 16 → 18/01/2027 | Accepté (arrivée le jour d'un départ) |
+| [ ] | Vanille | 02 → 04/03/2027 | Refus : fermeture |
+| [ ] | Vanille | 27/02 → 01/03/2027 | Accepté (départ le jour de la fermeture) |
+| [ ] | Vanille | 08 → 10/03/2027 | Accepté (arrivée le jour de la réouverture) |
+| [ ] | Ylang | 13 → 15/01/2027 avec `ignorer` = id de Rasoa | Toujours occupé (Rakoto bloque encore la nuit du 13) |
+
+### B1.4 Fin du niveau 1
+- [ ] **Q2** dans `NOTES.md` : départ le matin, arrivée l'après-midi, donc aucune nuit commune (exemple : un client part le 14 à 10 h, le suivant arrive le 14 à 14 h)
+- [ ] Relire `Validation`, `Controle` et la route `/devis` (A) : remarque dans mon journal
+- [ ] 1 cas limite dans `NOTES.md` (par exemple une réservation annulée sur la même période ne bloque pas)
+
+---
+
+## Partie B2 : niveau 2, remises, taxe, acompte (R8 à R12)
+
+> J'utilise `Tarif::detail`, `Saison::estHaute` et `Argent::arrondi` de A : **attendre qu'ils soient poussés**, ou travailler avec des valeurs fixes en attendant.
+
+### B2.1 Classe `src/Client.php` : `sejoursTermines(PDO $db, string $email, string $jour): int` (R9)
+- [ ] Normaliser le courriel : `strtolower(trim($email))`
+- [ ] Requête :
+  ```sql
+  SELECT COUNT(*) FROM reservation
+  WHERE LOWER(TRIM(email)) = :email AND statut = 'CONFIRMEE' AND depart <= :jour
+  ```
+- [ ] Vérifier au 2026-12-18 : `rakoto@exemple.mg` donne **2** ; `faly@exemple.mg` donne **5** ; `  FALY@Exemple.mg ` donne **5** ; adresse inconnue donne **0**
+- [ ] Commit : `Comptage des séjours terminés d'un client`
+
+### B2.2 Classe `src/Remise.php` : `choisir(int $nbNuits, int $sejoursTermines, bool $uneNuitHaute): array`
+- [ ] **R8, longue durée** : ≥ 14 nuits donne 15 % ; ≥ 7 nuits donne 10 % ; sinon 0
+- [ ] **R9, fidélité** : ≥ 5 séjours donne 8 % ; ≥ 2 séjours donne 5 % ; **0 si au moins une nuit est de haute saison** (non applicable)
+- [ ] **R10, non-cumul** : on garde la plus forte ; **en cas d'égalité, la longue durée**
+- [ ] Renvoie `['type' => 'longue durée' | 'fidélité' | null, 'pourcentage' => int]`
+- [ ] Montant : `Argent::arrondi($sousTotal, $pourcentage, 100)`
+- [ ] Commit : `Ajout des remises sans cumul`
+
+### B2.3 Classe `src/Devis.php` : `calculer(PDO $db, array $demande, array $bungalow, string $jour): array`
+Ordre de calcul :
+```
+nuits → prix de chaque nuit → sous-total
+      → remise de durée ? remise de fidélité (sauf haute saison) ? → la plus forte
+      → net → taxe → total → acompte
+```
+- [ ] `detail = Tarif::detail(...)`, `sousTotal = somme des prix`
+- [ ] `uneNuitHaute` : au moins une nuit avec `Saison::estHaute`
+- [ ] `net = sousTotal - remise`
+- [ ] **R11, taxe** : `2000 * adultes * min(nbNuits, 7)` : les enfants ne paient pas, la taxe n'est jamais remisée
+- [ ] `total = net + taxe`
+- [ ] **R12, acompte** :
+  - [ ] si `Dates::ecartJours($jour, $arrivee) < 7` : acompte = **net entier**
+  - [ ] sinon : `intdiv($net * 30 + 99999, 100000) * 1000` (30 %, arrondi au millier **supérieur**), puis `min(…, $net)`
+- [ ] Renvoyer le format attendu par la vue : `lignes` (paires libellé / valeur ; les entiers s'affichent en Ar), `detail`, `reservable => true`, plus `net`, `taxe` et `acompte` en clair pour `Reservation`
+- [ ] **Aucun `float`**
+- [ ] Commits : `Calcul de la taxe de séjour`, `Calcul de l'acompte`, `Assemblage du devis`
+
+### B2.4 Jeux d'essai du niveau 2 (2 adultes sauf indication)
+| ✓ | | Séjour, client | Nuits | Sous-total | Remise | Net | Taxe | Acompte |
+|---|---|---|---|---|---|---|---|---|
+| [ ] | A | Vanille 4 → 7/02/2027, inconnu | 3 | 612 000 | aucune | 612 000 | 12 000 | 184 000 |
+| [ ] | B | Vanille 8 → 15/02/2027, inconnu | 7 | 1 332 000 | durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
+| [ ] | C | idem B, `faly@exemple.mg` | 7 | 1 332 000 | durée 10 % : 133 200 | 1 198 800 | 28 000 | 360 000 |
+| [ ] | D | Vanille 8 → 13/02/2027, faly, 3 ad. + 1 enf. | 5 | 936 000 | fidélité 8 % : 74 880 | 861 120 | 30 000 | 259 000 |
+| [ ] | D2 | Vanille 8 → 13/02/2027, `rakoto@exemple.mg` | 5 | 936 000 | fidélité 5 % : 46 800 | 889 200 | 20 000 | 267 000 |
+| [ ] | E | Vanille 13 → 18/07/2027, faly | 5 | 1 350 000 | aucune (haute saison) | 1 350 000 | 20 000 | 405 000 |
+| [ ] | F | Baobab 1 → 15/03/2027, inconnu | 14 | 3 700 000 | durée 15 % : 555 000 | 3 145 000 | 28 000 | 944 000 |
+| [ ] | G | Baobab 1 → 11/03/2027, inconnu, **jour 2027-02-26** | 10 | 2 600 000 | durée 10 % : 260 000 | 2 340 000 | 28 000 | 2 340 000 |
+| [ ] | H | Vanille 28/12/2027 → 3/01/2028, inconnu, 2 ad. + 2 enf. | 6 | 1 728 000 | aucune | 1 728 000 | 24 000 | 519 000 |
+
+### B2.5 Fin du niveau 2
+- [ ] **Q3** dans `NOTES.md` : C, la fidélité existe (8 %) mais est **écartée** par le non-cumul (R10, 10 % > 8 %) ; E, elle **n'existe pas** (R9, haute saison)
+- [ ] **Q4** dans `NOTES.md` : taxe limitée aux 7 premières nuits, donc 2 000 × 2 adultes × 7 = 28 000
+- [ ] Relire `Saison`, `Tarif` et `Argent` (A) : remarque dans mon journal
+- [ ] Poser l'étiquette **`niveau-2`** : `git tag niveau-2` puis `git push --tags`
+- [ ] 1 cas limite dans `NOTES.md` (par exemple un séjour 100 % basse saison pour un client fidèle : fidélité appliquée)
+
+---
+
+## Partie B3 : niveau 3, réservation sûre (R15, R9) et `concurrence.php`
+
+### B3.1 Classe `src/Reservation.php` : `reserver(PDO $db, array $demande, string $jour): array`
+- [ ] **Ne pas faire confiance aux champs cachés** : refaire **tous** les contrôles et **tout** le devis
+- [ ] Structure obligatoire :
+  ```php
+  $db->exec('BEGIN IMMEDIATE');          // verrou d'écriture pris DÈS LE DÉBUT
+  try {
+      $refus = Controle::demande($db, $demande, $jour);   // inclut la disponibilité
+      if ($refus) { $db->exec('ROLLBACK'); return ['erreurs' => $refus]; }
+      $devis = Devis::calculer($db, $demande, $bungalow, $jour);
+      // INSERT INTO reservation (..., net, taxe, verse, cree_le) VALUES (...)
+      //   verse = acompte, cree_le = $jour, statut = 'CONFIRMEE'
+      $db->exec('COMMIT');
+      return [...];
+  } catch (\Throwable $e) {
+      $db->exec('ROLLBACK');
+      throw $e;
+  }
+  ```
+- [ ] **Ne pas utiliser** `$db->beginTransaction()` : il fait un `BEGIN` simple, différé, sans verrou immédiat
+- [ ] Toute sortie (refus, succès, exception) ferme la transaction
+- [ ] Commit : `Réservation dans une transaction verrouillée`
+
+### B3.2 Route `POST /reserver`
+- [ ] `$r = Reservation::reserver(Base::ouvrir(), demande(), jourDuFormulaire());`
+- [ ] Succès : `message` de type `ok` (« Réservation n° X enregistrée, acompte versé : … »). La réservation apparaît dans la liste.
+- [ ] Refus : `message` de type `erreur`, ou `resultat['erreurs']`, avec la saisie réaffichée
+- [ ] Commit : `Ajout de la route de réservation`
+
+### B3.3 Jeux d'essai de réservation
+- [ ] Vanille du 10 au 15/08/2027, client inconnu, jour 2026-12-18 : enregistrée avec net **1 458 000**, taxe **20 000**, versé **438 000**
+- [ ] Réserver **deux fois de suite** le même séjour : la seconde est **refusée** (occupé)
+- [ ] Après annulation par A, recréer la **même** réservation : **acceptée**
+- [ ] **R9 au niveau 3** : un séjour **annulé** ou **futur** ne compte pas comme séjour terminé
+  - [ ] Futur : au 2026-12-18, Rakoto a 3 réservations confirmées, mais `sejoursTermines` donne **2** (janvier 2027 n'est pas terminé). Au 2027-01-14, cela donne **3**.
+  - [ ] Annulé : annuler le séjour de Rakoto de janvier 2027 (jour 2027-01-03), puis au 2027-01-20 `sejoursTermines` donne toujours **2**
+
+### B3.4 Script `concurrence.php` (à la racine)
+- [ ] Travailler sur une **copie** de la base (par exemple `data/concurrence.sqlite`, recréée à chaque lancement depuis `schema.sql` et `seed.sql`)
+- [ ] Ouvrir **deux connexions PDO** (`$c1`, `$c2`) sur ce même fichier, avec `PDO::ATTR_TIMEOUT` à 1 seconde
+- [ ] **(a) Sans verrou** : `$c1` vérifie (libre), `$c2` vérifie (libre), `$c1` insère, `$c2` insère, puis afficher « 2 réservations sur la même période : double réservation »
+- [ ] **(b) Avec ma méthode** : `$c1` fait `BEGIN IMMEDIATE` (transaction en cours) ; `$c2` tente `Reservation::reserver`, est **bloquée** (exception « database is locked ») et le script l'affiche ; `$c1` insère et fait `COMMIT` ; `$c2` réessaie et est **refusée** (bungalow occupé)
+- [ ] Afficher clairement chaque étape (`echo`)
+- [ ] Lancer : `php concurrence.php`, puis coller la sortie dans `NOTES.md`
+- [ ] Commit : `Script de preuve de concurrence`
+
+### B3.5 Fin du niveau 3
+- [ ] **Q7** dans `NOTES.md` : séquence `C1 vérifie → C2 vérifie → C1 insère → C2 insère` ; avec `BEGIN IMMEDIATE`, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
+- [ ] Relire `Annulation` et la route `/annuler` (A) : remarque dans mon journal
+- [ ] A pose l'étiquette `niveau-3`
+- [ ] 1 cas limite dans `NOTES.md` (par exemple une exception au milieu de l'insertion : `ROLLBACK`, la base n'est pas bloquée)
+
+---
+
+## Partie B4 : Bonus B, la base se défend elle-même
+
+- [ ] Fichier `bonus-declencheur.sql` :
+  ```sql
+  CREATE TRIGGER pas_de_chevauchement
+  BEFORE INSERT ON reservation
+  WHEN NEW.statut = 'CONFIRMEE' AND EXISTS (
+    SELECT 1 FROM reservation
+    WHERE id_bungalow = NEW.id_bungalow AND statut = 'CONFIRMEE'
+      AND arrivee < NEW.depart AND depart > NEW.arrivee)
+  BEGIN
+    SELECT RAISE(ABORT, 'CHEVAUCHEMENT');
+  END;
+  ```
+- [ ] Ajouter à la fin du fichier deux `INSERT` directs : le premier passe, le second échoue avec `CHEVAUCHEMENT`
+- [ ] Tester avec `sqlite3 data/bungalows.sqlite < bonus-declencheur.sql`, ou avec un petit script PHP
+- [ ] Réfléchir : faut-il aussi un déclencheur `BEFORE UPDATE` (repasser une réservation annulée en `CONFIRMEE`) ?
+- [ ] **Question bonus** dans `NOTES.md` : non, `BEGIN IMMEDIATE` reste utile. Le déclencheur est un filet de sécurité, mais l'application doit afficher un refus clair, calculer le devis sur un état stable et éviter les erreurs brutes. Les deux sont complémentaires (défense en profondeur).
+- [ ] Commit : `Bonus B : déclencheur contre les chevauchements`
+
+---
+
+## Partie B5 : livraison (ma part)
+
+- [ ] Capture d'une réservation enregistrée, dans `captures/`
+- [ ] Mes classes décrites dans la section « Architecture » de `NOTES.md`
+- [ ] Mes 3 cas limites dans `NOTES.md`
+- [ ] Réponses Q1, Q2, Q3, Q4, Q7 et question bonus dans `NOTES.md`
+- [ ] Mon journal et mon journal IA complets, **déplacés dans `journal/`** (`journal/journal-ETU004250.md`, `journal/journal-ia-ETU004250.md`)
+- [ ] Cases de la déclaration cochées dans mon journal IA
+- [ ] Je sais expliquer `Validation`, `Saison`, `Tarif` et `Annulation` (le code de Funaki)

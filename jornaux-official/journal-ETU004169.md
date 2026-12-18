@@ -1,0 +1,39 @@
+# Journal de bord individuel
+
+**Nom et prénom :** RAFANOMEZANTSOA Funaki Live
+**Numéro étudiant :** ETU004169
+**Binôme avec :** SANORANA Coralie (ETU004250)
+
+Messages de commit : une phrase courte en français (exemple : `Ajout du contrôle de capacité`).
+Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après le commit, puis le journal est validé dans le commit suivant.
+
+## Journal
+
+| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| 4 | | | | | | |
+| 5 | | | | | | |
+| 6 | | | | | | |
+| 7 | | | | | | |
+| 8 | | | | | | |
+| 9 | | | | | | |
+| 10 | | | | | | |
+
+## Relectures croisées
+
+| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+## Étiquettes de fin de niveau posées par moi
+
+| Niveau | Étiquette Git | Hash |
+|---|---|---|
+| 1 | `niveau-1` | |
+| 2 | `niveau-2` | |
+| 3 | `niveau-3` | |
