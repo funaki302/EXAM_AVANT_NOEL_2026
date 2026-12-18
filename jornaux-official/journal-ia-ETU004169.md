@@ -14,7 +14,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Mes modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
+| 1 | 11h50 | Antigravity | Écrire les classes Argent, Validation, Controle et la route POST /devis (niveau 1, R1, R3, R4) | Gardée | Aucune | 10 refus du niveau 1 testés avec curl, dont le 30 février et le bungalow 99 | `c441c79`, `54ac1de`, `21fdba6` |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 | 4 | | | | | | | |
