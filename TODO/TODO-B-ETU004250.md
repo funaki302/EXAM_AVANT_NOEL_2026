@@ -98,7 +98,7 @@ git rev-parse --short HEAD
 - [x] **R9, fidélité** : ≥ 5 séjours donne 8 % ; ≥ 2 séjours donne 5 % ; **0 si au moins une nuit est de haute saison** (non applicable)
 - [x] **R10, non-cumul** : on garde la plus forte ; **en cas d'égalité, la longue durée**
 - [x] Renvoie `['type' => 'longue durée' | 'fidélité' | nul, 'pourcentage' => int]`
-- [ ] Montant : `Argent::arrondi($sousTotal, $pourcentage, 100)`
+- [x] Montant : `Argent::arrondi($sousTotal, $pourcentage, 100)`
 - [x] Commit : `Ajout des remises sans cumul`
 
 ### B2.3 Classe `src/Devis.php` : `calculer(PDO $db, array $demande, array $bungalow, string $jour): array`
@@ -118,7 +118,7 @@ nuits → prix de chaque nuit → sous-total
   - [x] sinon : `intdiv($net * 30 + 99999, 100000) * 1000` (30 %, arrondi au millier **supérieur**), puis `min(…, $net)`
 - [x] Renvoyer le format attendu par la vue : `lignes` (paires libellé / valeur ; les entiers s'affichent en Ar), `detail`, `reservable => true`, plus `net`, `taxe` et `acompte` en clair pour `Reservation`
 - [x] **Aucun `float`**
-- [ ] Commits : `Calcul de la taxe de séjour`, `Calcul de l'acompte`, `Assemblage du devis`
+- [x] Commits : `Calcul de la taxe de séjour`, `Calcul de l'acompte`, `Assemblage du devis`
 
 ### B2.4 Jeux d'essai du niveau 2 (2 adultes sauf indication)
 | ✓ | | Séjour, client | Nuits | Sous-total | Remise | Net | Taxe | Acompte |
