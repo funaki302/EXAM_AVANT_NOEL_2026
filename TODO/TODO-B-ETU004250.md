@@ -32,11 +32,11 @@
   | 10 → 12 janv. | 10 → 12 janv. | oui |
 - [x] Dessiner les deux segments, puis écrire la condition : `arrivee1 < depart2 ET arrivee2 < depart1` (**strict**, jamais `<=`)
 - [x] **Q1** dans `NOTES.md`
-- [ ] Commit : `Condition de chevauchement de deux périodes`
+- [x] Commit : `Condition de chevauchement de deux périodes`
 
 ### B1.2 Classe `src/Disponibilite.php`
-- [ ] `conflits(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): int`
-- [ ] **Une seule requête SQL** avec des paramètres liés, **sans boucle PHP** sur les réservations :
+- [x] `conflits(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignorer = null): int`
+- [x] **Une seule requête SQL** avec des paramètres liés, **sans boucle PHP** sur les réservations :
   ```sql
   SELECT
     (SELECT COUNT(*) FROM reservation
@@ -47,10 +47,10 @@
       WHERE id_bungalow = :b2 AND debut < :dep2 AND fin > :arr2) AS n
   ```
   (des noms de paramètres distincts évitent les problèmes de paramètre réutilisé avec PDO)
-- [ ] Seules les réservations **`CONFIRMEE`** bloquent. Une réservation annulée ne bloque plus.
-- [ ] Les fermetures bloquent avec **les mêmes bornes** (`fin` exclu)
-- [ ] `$ignorer` permet d'exclure une réservation précise (utile pour modifier un séjour)
-- [ ] `estLibre(...): bool`, qui renvoie `conflits(...) === 0`
+- [x] Seules les réservations **`CONFIRMEE`** bloquent. Une réservation annulée ne bloque plus.
+- [x] Les fermetures bloquent avec **les mêmes bornes** (`fin` exclu)
+- [x] `$ignorer` permet d'exclure une réservation précise (utile pour modifier un séjour)
+- [x] `estLibre(...): bool`, qui renvoie `conflits(...) === 0`
 - [ ] Pousser et prévenir A : il l'appelle dans `Controle::demande`
 - [ ] Commits : `Requête de disponibilité sur les réservations confirmées`, `Prise en compte des fermetures`
 
