@@ -83,8 +83,11 @@ Flight::route('POST /reserver', function () {
                 'detail'     => [],
                 'reservable' => false,
             ],
-            'message' => 'La réservation n\'a pas pu être enregistrée.',
-            'saisie'  => $saisie,
+            'message' => [
+                'type'  => 'erreur',
+                'texte' => 'La réservation n\'a pas pu être enregistrée.',
+            ],
+            'saisie' => $saisie,
         ]);
         return;
     }
@@ -93,14 +96,18 @@ Flight::route('POST /reserver', function () {
 
     page([
         'resultat' => $r['devis'],
-        'message'  => sprintf(
-            'Réservation n° %d enregistrée, acompte versé : %s.',
-            $r['id'],
-            $acompteFormate
-        ),
+        'message'  => [
+            'type'  => 'ok',
+            'texte' => sprintf(
+                'Réservation n° %d enregistrée, acompte versé : %s.',
+                $r['id'],
+                $acompteFormate
+            ),
+        ],
         'saisie' => $saisie,
     ]);
 });
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
