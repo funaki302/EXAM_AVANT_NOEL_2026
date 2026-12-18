@@ -22,6 +22,8 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | 9 | 18/12 14h08 | 3 | Annulation avec pénalité, sans `DELETE` (R13, R14) | `6baf470` | Rakoto (Ylang 10 → 14/01/2027) annulé le 27/12 : 0 % ; le 03/01 : 136 800, remboursement 200 ; le 05/01 : 319 200, reste dû 182 200. Vanille août : 28 j = 0 % ; 13 j et 4 j = 1 020 600 ; 3 j = 1 458 000 | Testé sur une base neuve en mémoire (vrai schéma) : 17 vérifications sur 17 |
 | 10 | 18/12 14h28 | 3 | Table de décision de l'annulation, réponses Q5 et Q6, limite du barème dans `NOTES.md` | `d3810cd` | Q5 : arrivée 14/07 à 13 j = 30 %, 15/07 à 13 j = 70 % | Barème laissé dans le code ; table en base notée comme amélioration possible |
 | 11 | 18/12 14h34 | 3 | Route `POST /annuler/@id` | `6cc6cbe` | Réservation 999 : refus « inconnue » ; déjà annulée, jour du départ, après le départ : refus | Message vert avec jours, pourcentage, pénalité, remboursement, reste dû |
+| 12 | 18/12 15h28 | 3 | Masquage du bouton « Réserver » après une réservation réussie (route `/reserver` de Coralie) | `6571ea2` | `['reservable' => false] + devis` : bouton absent | Suite de ma relecture du niveau 3 |
+| 13 | 18/12 16h03 | Bonus | Bonus A : prochaine arrivée libre (classe `Recherche`, route `POST /recherche`, formulaire) | `324d842` | Ylang 2 nuits dès 10/01/2027 : 16/01 ; Vanille 3 nuits dès 01/03 : 08/03 ; Vanille 4 nuits dès 26/02 : 08/03 ; Baobab 3 nuits dès 01/02 : 09/02 ; Ylang bloqué plus d'un an : aucune | Réutilise `Disponibilite::estLibre` ; refus si bungalow inconnu, nuits hors 1 à 30, début dans le passé |
 
 ## Relectures croisées
 
@@ -29,7 +31,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 |---|---|---|---|
 | 1 | `fdbeb2e` | `Disponibilite` correcte (bornes strictes, seules les `CONFIRMEE`, fermetures, paramètres liés). Remarque : aucun commentaire n'explique que `depart` et `fin` sont exclus | *(à remplir quand Coralie aura ajouté le commentaire)* |
 | 2 | `7925c30` | `Devis` appelait `Tarif::detail($arrivee, $depart, $prix)` au lieu de `detail($prix, $arrivee, $depart)` : `TypeError` sur tout devis valide. Autre remarque : l'exemple E affiche « Aucune » au lieu de « aucune (haute saison) » | `1b95362` (ordre corrigé) |
-| 3 | `41a4523`, `f9bc329` | `Reservation` correcte : `BEGIN IMMEDIATE` au début, `ROLLBACK` sur refus et sur exception, `COMMIT` sinon ; `concurrence.php` montre (a) la double réservation et (b) le blocage. Remarques : après une réservation réussie, la page réaffiche le bouton « Réserver » (`reservable` reste à `true`), et `Reservation` relit le bungalow alors que `Controle::bungalow()` existe déjà (code en double, refus « Bungalow inexistant » jamais atteint) | |
+| 3 | `41a4523`, `f9bc329` | `Reservation` correcte : `BEGIN IMMEDIATE` au début, `ROLLBACK` sur refus et sur exception, `COMMIT` sinon ; `concurrence.php` montre (a) la double réservation et (b) le blocage. Remarques : après une réservation réussie, la page réaffiche le bouton « Réserver » (`reservable` reste à `true`), et `Reservation` relit le bungalow alors que `Controle::bungalow()` existe déjà (code en double, refus « Bungalow inexistant » jamais atteint) | `6571ea2` (bouton masqué) |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -37,4 +39,4 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 |---|---|---|
 | 1 | `niveau-1` | `55ee330` |
 | 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | `e6d913c` |
