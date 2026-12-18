@@ -66,6 +66,28 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 |---|---|
 | Meme si la reservation est comprise et respectes les conditions dans plusieurs remises (remise de fidelite, remise de longue duree, ...), on applique uniquement `la plus forte remise` | Meme si la reservation est comprise et respecte certaines regles de remise, mais si il y a au moin `un sejour de haute saison`, la remise n'est pas du tout applique. |
 
+7. Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser.
+
+ : séquence C1 vérifie → C2 vérifie → C1 insère → C2 insère ; avec BEGIN IMMEDIATE, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
+
+- Script de preuve de concurrence:
+
+```cmd
+PS D:\ITU\S5\Web_avance_Mr_Rojo\flight_php\EXAM_AVANT_NOEL_2026> php concurrence.php
+=== (a) Sans verrou : vérification puis insertion ===
+C1 libre=oui, C2 libre=oui
+Résultat (a) : 2 réservations sur la même période : double réservation
+
+=== (b) Avec Reservation::reserver (BEGIN IMMEDIATE) ===
+C1 : BEGIN IMMEDIATE actif (verrou pris)
+C2 : tentative Reservation::reserver pendant le verrou de C1...
+C2 : bloquée comme attendu (SQLSTATE[HY000]: General error: 5 database is locked)
+C1 : réservation insérée et COMMIT effectué
+C2 après COMMIT : {"erreurs":["Bungalow occupé sur cette période (réservation ou fermeture)."]}
+Résultat (b) : 1 réservation confirmée sur la période
+PS D:\ITU\S5\Web_avance_Mr_Rojo\flight_php\EXAM_AVANT_NOEL_2026>
+```
+
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.

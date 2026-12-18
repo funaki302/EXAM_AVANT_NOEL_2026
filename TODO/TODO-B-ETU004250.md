@@ -168,14 +168,14 @@ nuits → prix de chaque nuit → sous-total
 
 ### B3.2 Route `POST /reserver`
 - [ ] `$r = Reservation::reserver(Base::ouvrir(), demande(), jourDuFormulaire());`
-- [ ] Succès : `message` de type `ok` (« Réservation n° X enregistrée, acompte versé : … »). La réservation apparaît dans la liste.
-- [ ] Refus : `message` de type `erreur`, ou `resultat['erreurs']`, avec la saisie réaffichée
-- [ ] Commit : `Ajout de la route de réservation`
+- [x] Succès : `message` de type `ok` (« Réservation n° X enregistrée, acompte versé : … »). La réservation apparaît dans la liste.
+- [x] Refus : `message` de type `erreur`, ou `resultat['erreurs']`, avec la saisie réaffichée
+- [x] Commit : `Ajout de la route de réservation`
 
 ### B3.3 Jeux d'essai de réservation
-- [ ] Vanille du 10 au 15/08/2027, client inconnu, jour 2026-12-18 : enregistrée avec net **1 458 000**, taxe **20 000**, versé **438 000**
-- [ ] Réserver **deux fois de suite** le même séjour : la seconde est **refusée** (occupé)
-- [ ] Après annulation par A, recréer la **même** réservation : **acceptée**
+- [x] Vanille du 10 au 15/08/2027, client inconnu, jour 2026-12-18 : enregistrée avec net **1 458 000**, taxe **20 000**, versé **438 000**
+- [x] Réserver **deux fois de suite** le même séjour : la seconde est **refusée** (occupé)
+- [x] Après annulation par A, recréer la **même** réservation : **acceptée**
 - [ ] **R9 au niveau 3** : un séjour **annulé** ou **futur** ne compte pas comme séjour terminé
   - [ ] Futur : au 2026-12-18, Rakoto a 3 réservations confirmées, mais `sejoursTermines` donne **2** (janvier 2027 n'est pas terminé). Au 2027-01-14, cela donne **3**.
   - [ ] Annulé : annuler le séjour de Rakoto de janvier 2027 (jour 2027-01-03), puis au 2027-01-20 `sejoursTermines` donne toujours **2**
