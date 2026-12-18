@@ -18,7 +18,7 @@ Ce fichier contient ce qui se fait **à deux** : mise en place, contrat de nomma
 - [ok] **0.6** Vérifier que le dépôt s'ouvre dans une fenêtre de navigation privée, sans être connecté.
 - [ok] **0.7** Ne pas commiter `composer.phar` : l'ajouter à `.git/info/exclude` (exclusion locale) ou le supprimer après `composer install`.
 - [ok] **0.8** Chacun configure **son propre** compte Git : `git config user.name` et `git config user.email`. Le hash noté dans un journal doit correspondre à un commit de son auteur.
-- [ ] **0.9** Remplir l'en-tête de `NOTES.md` (binôme, groupe) et le tableau de répartition (voir plus bas).
+- [ok] **0.9** Remplir l'en-tête de `NOTES.md` (binôme, groupe) et le tableau de répartition (voir plus bas).
 
 ### Règles de travail
 - Au moins **un commit par tâche**, avec un message court en français (« Ajout du contrôle de capacité »).

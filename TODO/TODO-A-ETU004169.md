@@ -42,7 +42,7 @@ Ordre **imposé** (énoncé, section 2.4) :
 - [ok] **R3 : capacité**
   - [ok] Places = `$adultes + intdiv($enfants + 1, 2)` (arrondi supérieur de enfants/2, en entiers)
   - [ok] Places > `$bungalow['capacite']` : « Capacité dépassée : X places pour Y »
-  - [ ] Nombres négatifs (`enfants = -1`) : à décider et noter comme cas limite dans `NOTES.md` *(décision prise dans le code : refus « Nombre d'enfants invalide » ; reste à l'écrire dans NOTES.md)*
+  - [ok] Nombres négatifs (`enfants = -1`) : refus « Nombre d'enfants invalide », noté dans `NOTES.md` (cas limite n° 2)
 - [ok] Commit (au moins un par règle) : `Ajout de la validation des dates`, `Ajout du contrôle de capacité et d'adulte`
 
 ### A1.3 Classe `src/Controle.php` : `demande(PDO $db, array $demande, string $jour): array`
@@ -78,9 +78,9 @@ curl.exe -X POST http://localhost:8000/devis -d "id_bungalow=2&nom_client=Test&e
 ```
 
 ### A1.6 Fin du niveau 1
-- [ ] Relire `Disponibilite` (B) : remarque dans mon journal, partie « Relectures croisées »
-- [ ] Poser l'étiquette **`niveau-1`** : `git tag niveau-1` puis `git push --tags`
-- [ ] Noter dans `NOTES.md` au moins 1 cas limite (par exemple le 29 février 2028, année bissextile, accepté)
+- [ok] Relire `Disponibilite` (B) : remarque dans mon journal, partie « Relectures croisées »
+- [ok] Poser l'étiquette **`niveau-1`** : `git tag niveau-1` puis `git push --tags`
+- [ok] Noter dans `NOTES.md` au moins 1 cas limite *(4 cas limites écrits : n° 2 à 5)*
 
 ---
 
@@ -95,14 +95,14 @@ curl.exe -X POST http://localhost:8000/devis -d "id_bungalow=2&nom_client=Test&e
   - [ok] **100** dans les autres cas
 - [ok] `estHaute(string $nuit): bool`
 - [ok] Tester les bornes : 05/01 (150), 06/01 (100), 30/04 (100), 01/05 (120), 14/07 (120), 15/07 (150), 15/09 (150), 16/09 (120), 30/11 (120), 01/12 (100), 14/12 (100), 15/12 (150)
-- [ ] Commit : `Ajout des coefficients de saison`
+- [ok] Commit : `Ajout des coefficients de saison`
 
 ### A2.2 Classe `src/Tarif.php` : prix d'une nuit (R6)
 - [ok] Week-end : `Dates::lire($nuit)->format('N')` vaut `5` (vendredi) ou `6` (samedi), donc 120, sinon 100
 - [ok] `prixNuit($base, $nuit) = Argent::arrondi($base, Saison::coefficient($nuit) * $weekend, 10000)`
 - [ok] **Aucun `float`**, aucun `round()`
 - [ok] Vérifier (Vanille, 180 000) : jeudi 04/02/2027 donne **180 000** ; vendredi 05/02/2027 donne **216 000** ; vendredi 16/07/2027 donne **324 000**
-- [ ] Commit : `Ajout du prix d'une nuit avec saison et week-end`
+- [ok] Commit : `Ajout du prix d'une nuit avec saison et week-end`
 
 ### A2.3 `Tarif::detail(int $prixBase, string $arrivee, string $depart): array`
 - [ok] Boucle sur `Dates::nuits($arrivee, $depart)` et renvoie `[[nuit, prix], ...]` (format attendu par la vue)

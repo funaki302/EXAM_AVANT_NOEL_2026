@@ -26,7 +26,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `fdbeb2e` | `Disponibilite` correcte (bornes strictes, seules les `CONFIRMEE`, fermetures, paramètres liés). Remarque : aucun commentaire n'explique que `depart` et `fin` sont exclus | *(à remplir quand Coralie aura ajouté le commentaire)* |
 | 2 | | | |
 | 3 | | | |
 
@@ -34,6 +34,6 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | `55ee330` |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
