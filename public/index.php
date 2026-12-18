@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Controle;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -67,6 +68,39 @@ Flight::route('POST /devis', function () {
     page(['saisie' => $saisie, 'resultat' => $devis]);
 });
 
+Flight::route('POST /reserver', function () {
+    $db = Base::ouvrir();
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    $r = Reservation::reserver($db, $saisie, $jour);
+
+    if (!empty($r['erreurs'])) {
+        page([
+            'resultat' => [
+                'erreurs'    => $r['erreurs'],
+                'lignes'     => [],
+                'detail'     => [],
+                'reservable' => false,
+            ],
+            'message' => 'La réservation n\'a pas pu être enregistrée.',
+            'saisie'  => $saisie,
+        ]);
+        return;
+    }
+
+    $acompteFormate = number_format((int) $r['devis']['acompte'], 0, ',', ' ') . ' Ar';
+
+    page([
+        'resultat' => $r['devis'],
+        'message'  => sprintf(
+            'Réservation n° %d enregistrée, acompte versé : %s.',
+            $r['id'],
+            $acompteFormate
+        ),
+        'saisie' => $saisie,
+    ]);
+});
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
