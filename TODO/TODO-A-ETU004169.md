@@ -191,7 +191,7 @@ Autres :
 ### A3.6 Questions et fin du niveau 3
 - [ok] **Q5** dans `NOTES.md` : 14/07 (coefficient 120, seuils normaux, 13 jours donc 30 %) contre 15/07 (coefficient 150, seuils doublés, 13 jours donc 70 %)
 - [ok] **Q6** dans `NOTES.md` : un `DELETE` ferait perdre la pénalité, le remboursement, la date d'annulation, le montant versé et l'historique du client
-- [ ] Relire `Reservation` et `concurrence.php` (B)
+- [ok] Relire `Reservation` et `concurrence.php` (B)
 - [ ] Poser l'étiquette **`niveau-3`** : `git tag niveau-3` puis `git push --tags`
 - [ ] Ajouter 1 cas limite dans `NOTES.md` (par exemple une annulation le jour de l'arrivée, ou après l'arrivée mais avant le départ, qui coûte 100 %)
 

@@ -29,7 +29,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 |---|---|---|---|
 | 1 | `fdbeb2e` | `Disponibilite` correcte (bornes strictes, seules les `CONFIRMEE`, fermetures, paramètres liés). Remarque : aucun commentaire n'explique que `depart` et `fin` sont exclus | *(à remplir quand Coralie aura ajouté le commentaire)* |
 | 2 | `7925c30` | `Devis` appelait `Tarif::detail($arrivee, $depart, $prix)` au lieu de `detail($prix, $arrivee, $depart)` : `TypeError` sur tout devis valide. Autre remarque : l'exemple E affiche « Aucune » au lieu de « aucune (haute saison) » | `1b95362` (ordre corrigé) |
-| 3 | | | |
+| 3 | `41a4523`, `f9bc329` | `Reservation` correcte : `BEGIN IMMEDIATE` au début, `ROLLBACK` sur refus et sur exception, `COMMIT` sinon ; `concurrence.php` montre (a) la double réservation et (b) le blocage. Remarques : après une réservation réussie, la page réaffiche le bouton « Réserver » (`reservable` reste à `true`), et `Reservation` relit le bungalow alors que `Controle::bungalow()` existe déjà (code en double, refus « Bungalow inexistant » jamais atteint) | |
 
 ## Étiquettes de fin de niveau posées par moi
 
