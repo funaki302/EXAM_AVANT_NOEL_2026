@@ -209,9 +209,9 @@ Autres :
 
 ## Partie A5 : livraison (ma part)
 
-- [ ] Captures : un devis, un refus, une annulation, dans `captures/`
-- [ ] Mes classes décrites dans la section « Architecture » de `NOTES.md`
-- [ ] Mes 3 cas limites dans `NOTES.md`
-- [ ] Mon journal et mon journal IA complets, **déplacés dans `journal/`** (`journal/journal-ETU004169.md`, `journal/journal-ia-ETU004169.md`)
-- [ ] Cases de la déclaration cochées dans mon journal IA
+- [ok] Captures : un devis, un refus, une annulation, dans `captures/` (`devis.png`, `refus.png`, `annulation.png`)
+- [ok] Mes classes décrites dans la section « Architecture » de `NOTES.md`
+- [ok] Mes 3 cas limites dans `NOTES.md`
+- [ok] Mon journal et mon journal IA complets, **déplacés dans `journal/`** (`journal/journal-ETU004169.md`, `journal/journal-ia-ETU004169.md`)
+- [ok] Cases de la déclaration cochées dans mon journal IA
 - [ ] Je sais expliquer `Disponibilite`, `Remise`, `Devis` et `Reservation` (le code de Coralie)

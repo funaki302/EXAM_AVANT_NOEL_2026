@@ -23,6 +23,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 - `Remise` : R8 à R10 ; `choisir()` applique la remise longue durée ou fidélité (exclue en haute saison) sans cumul en retenant la plus forte (égalité → longue durée), et `montant()` arrondit via `Argent::arrondi()`.
 - `Devis` : R5 à R12 ; `calculer()` assemble le détail nuit par nuit, le sous-total, la remise, le net, la taxe de séjour (plafonnée à 7 nuits, adultes seuls), le total et l'acompte (net entier si `< 7` jours, sinon 30 % arrondi au millier supérieur) en entiers purs.
 - `Reservation` : R9 et R15 ; `reserver()` verrouille dès le début avec `BEGIN IMMEDIATE`, refait les contrôles et le devis, insère la réservation (`CONFIRMEE`, `verse = acompte`) et ferme la transaction par `COMMIT` ou `ROLLBACK` dans tous les cas.
+- `Saison` : R5 ; `coefficient()` donne 150, 120 ou 100 en comparant le texte `MM-JJ` de la nuit (haute saison de fin d'année testée avec « ou », car elle passe d'une année à l'autre) ; `estHaute()` sert à R9, R7 et R14.
+- `Tarif` : R6 et R7 ; `prixNuit()` calcule `base × saison × week-end / 10 000` avec `Argent::arrondi()`, `detail()` donne le prix nuit par nuit, `sejourMinimal()` renvoie 5, 3 ou 1 nuits.
+- `Annulation` : R13 et R14 ; `bareme()` donne le pourcentage selon les jours avant l'arrivée (seuils doublés si la nuit d'arrivée est en haute saison), `annuler()` refuse les cas interdits puis fait une suppression logique (`UPDATE`, jamais de `DELETE`).
+- `Recherche` : bonus A ; `prochaineArrivee()` cherche sur un an la première arrivée où les N nuits sont libres, en réutilisant `Disponibilite::estLibre()`.
 
 ## Cas limites repérés (au moins 5)
 
@@ -77,6 +81,8 @@ Saison décidée par la **nuit d'arrivée** seulement (R14). Cas de test choisis
 | Non cumulable (R10) | Non applicable (R9) |
 |---|---|
 | Meme si la reservation est comprise et respectes les conditions dans plusieurs remises (remise de fidelite, remise de longue duree, ...), on applique uniquement `la plus forte remise` | Meme si la reservation est comprise et respecte certaines regles de remise, mais si il y a au moin `un sejour de haute saison`, la remise n'est pas du tout applique. |
+
+4. La taxe de séjour (R11) ne compte que les **7 premières nuits**, quelle que soit la durée du séjour : 2 000 Ar × 2 adultes × 7 nuits = 28 000 Ar, et non 2 000 × 2 × 14 = 56 000 Ar. Les enfants sont exonérés et la taxe n'est jamais remisée : la remise de 15 % de l'exemple F ne la change pas.
 
 5. Le 14 juillet est en saison moyenne (coefficient 120) : seuils normaux, 13 jours tombent dans le palier « 7 à 13 », donc 30 %. Le 15 juillet est en haute saison (coefficient 150) : seuils doublés, 13 jours tombent dans le palier « 4 à 13 », donc 70 %. Seule la nuit d'arrivée décide de la saison (R14), même si le reste du séjour est identique.
 

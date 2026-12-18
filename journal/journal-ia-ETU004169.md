@@ -29,5 +29,5 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [ok] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [ok] Je peux expliquer l'ensemble du code livré.
