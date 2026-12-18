@@ -19,6 +19,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 - `Validation` : contrôle de la demande sans accès à la base : bungalow inconnu, dates (R1), durée et adulte (R4), capacité (R3). Renvoie la liste des refus.
 - `Controle` : enchaîne les contrôles dans l'ordre de l'énoncé (validation, puis séjour minimal et disponibilité si la demande est valide). Utilisé par `/devis` et `/reserver`.
 - `Disponibilite` : R2 ; `conflits()` compte en une seule requête SQL, avec paramètres liés, les réservations `CONFIRMEE` et les fermetures qui ont au moins une nuit en commun avec le séjour (`arrivee < départ demandé` et `depart > arrivée demandée`) ; une réservation précise peut être ignorée (modification d'un séjour). `estLibre()` renvoie vrai s'il n'y a aucun conflit.
+- `Client` : R9 ; `sejoursTermines()` normalise l'email (`strtolower(trim())`) et compte en base les réservations `CONFIRMEE` dont le départ est `<= $jour`.
+- `Remise` : R8 à R10 ; `choisir()` applique la remise longue durée ou fidélité (exclue en haute saison) sans cumul en retenant la plus forte (égalité → longue durée), et `montant()` arrondit via `Argent::arrondi()`.
+- `Devis` : R5 à R12 ; `calculer()` assemble le détail nuit par nuit, le sous-total, la remise, le net, la taxe de séjour (plafonnée à 7 nuits, adultes seuls), le total et l'acompte (net entier si `< 7` jours, sinon 30 % arrondi au millier supérieur) en entiers purs.
+- `Reservation` : R9 et R15 ; `reserver()` verrouille dès le début avec `BEGIN IMMEDIATE`, refait les contrôles et le devis, insère la réservation (`CONFIRMEE`, `verse = acompte`) et ferme la transaction par `COMMIT` ou `ROLLBACK` dans tous les cas.
 
 ## Cas limites repérés (au moins 5)
 
@@ -99,6 +103,8 @@ C2 après COMMIT : {"erreurs":["Bungalow occupé sur cette période (réservatio
 Résultat (b) : 1 réservation confirmée sur la période
 PS D:\ITU\S5\Web_avance_Mr_Rojo\flight_php\EXAM_AVANT_NOEL_2026>
 ```
+
+**Question bonus:** Non, BEGIN IMMEDIATE reste utile. Le declencheur est un filet de securite, mais l'application doit afficher un refus clair, calculer le devis sur un etat stable et eviter les erreurs brutes. Les deux sont complementaires (defense en profondeur).
 
 ## Bogue le plus instructif
 

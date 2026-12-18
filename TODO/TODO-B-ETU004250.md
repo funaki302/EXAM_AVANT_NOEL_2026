@@ -199,7 +199,7 @@ nuits → prix de chaque nuit → sous-total
 
 ## Partie B4 : Bonus B, la base se défend elle-même
 
-- [ ] Fichier `bonus-declencheur.sql` :
+- [x] Fichier `bonus-declencheur.sql` :
   ```sql
   CREATE TRIGGER pas_de_chevauchement
   BEFORE INSERT ON reservation
@@ -211,10 +211,11 @@ nuits → prix de chaque nuit → sous-total
     SELECT RAISE(ABORT, 'CHEVAUCHEMENT');
   END;
   ```
-- [ ] Ajouter à la fin du fichier deux `INSERT` directs : le premier passe, le second échoue avec `CHEVAUCHEMENT`
-- [ ] Tester avec `sqlite3 data/bungalows.sqlite < bonus-declencheur.sql`, ou avec un petit script PHP
-- [ ] Réfléchir : faut-il aussi un déclencheur `BEFORE UPDATE` (repasser une réservation annulée en `CONFIRMEE`) ?
-- [ ] **Question bonus** dans `NOTES.md` : non, `BEGIN IMMEDIATE` reste utile. Le déclencheur est un filet de sécurité, mais l'application doit afficher un refus clair, calculer le devis sur un état stable et éviter les erreurs brutes. Les deux sont complémentaires (défense en profondeur).
+- [x] Ajouter à la fin du fichier deux `INSERT` directs : le premier passe, le second échoue avec `CHEVAUCHEMENT`
+- [x] Tester avec `Get-Content bonus-declencheur.sql | sqlite3 data/bungalows.sqlite`, ou avec un petit script PHP
+- [x] Réfléchir : faut-il aussi un déclencheur `BEFORE UPDATE` (repasser une réservation annulée en `CONFIRMEE`) ?
+  - Oui, il le faut: pour empêcher de repasser une réservation ANNULEE en CONFIRMEE sur un créneau déjà pris (ou de modifier id_bungalow / arrivee / depart vers un conflit)
+- [x] **Question bonus** dans `NOTES.md` : non, `BEGIN IMMEDIATE` reste utile. Le déclencheur est un filet de sécurité, mais l'application doit afficher un refus clair, calculer le devis sur un état stable et éviter les erreurs brutes. Les deux sont complémentaires (défense en profondeur).
 - [ ] Commit : `Bonus B : déclencheur contre les chevauchements`
 
 ---
