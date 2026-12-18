@@ -7,7 +7,9 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Controle;
+use Bungalows\Dates;
 use Bungalows\Devis;
+use Bungalows\Recherche;
 use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -69,6 +71,15 @@ Flight::route('POST /devis', function () {
     page(['saisie' => $saisie, 'resultat' => $devis]);
 });
 
+Flight::route('POST /recherche', function () {
+    $d = Flight::request()->data;
+    $r = Recherche::prochaineArrivee(Base::ouvrir(), (int) $d->r_bungalow, (int) $d->r_nuits, (string) $d->r_debut, jourDuFormulaire());
+    $texte = isset($r['erreurs']) ? implode(' ', $r['erreurs'])
+        : ($r['arrivee'] === null ? "Aucune arrivée libre pour {$d->r_nuits} nuits dans l'année qui suit le {$d->r_debut}."
+        : "Prochaine arrivée libre pour {$d->r_nuits} nuits : {$r['arrivee']} (départ le " . Dates::ajouter($r['arrivee'], (int) $d->r_nuits) . ').');
+    page(['message' => ['type' => isset($r['erreurs']) ? 'erreur' : 'ok', 'texte' => $texte]]);
+});
+
 Flight::route('POST /annuler/@id', function (string $id) {
     $r = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
     if (isset($r['erreurs'])) {
@@ -109,7 +120,8 @@ Flight::route('POST /reserver', function () {
     $acompteFormate = number_format((int) $r['devis']['acompte'], 0, ',', ' ') . ' Ar';
 
     page([
-        'resultat' => $r['devis'],
+        // Réservation enregistrée : plus de bouton « Réserver » (un second clic donnerait « occupé »).
+        'resultat' => ['reservable' => false] + $r['devis'],
         'message'  => [
             'type'  => 'ok',
             'texte' => sprintf(
