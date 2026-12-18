@@ -164,10 +164,10 @@ nuits → prix de chaque nuit → sous-total
   ```
 - [x] **Ne pas utiliser** `$db->beginTransaction()` : il fait un `BEGIN` simple, différé, sans verrou immédiat
 - [x] Toute sortie (refus, succès, exception) ferme la transaction
-- [ ] Commit : `Réservation dans une transaction verrouillée`
+- [x] Commit : `Réservation dans une transaction verrouillée`
 
 ### B3.2 Route `POST /reserver`
-- [ ] `$r = Reservation::reserver(Base::ouvrir(), demande(), jourDuFormulaire());`
+- [x] `$r = Reservation::reserver(Base::ouvrir(), demande(), jourDuFormulaire());`
 - [x] Succès : `message` de type `ok` (« Réservation n° X enregistrée, acompte versé : … »). La réservation apparaît dans la liste.
 - [x] Refus : `message` de type `erreur`, ou `resultat['erreurs']`, avec la saisie réaffichée
 - [x] Commit : `Ajout de la route de réservation`
@@ -193,13 +193,13 @@ nuits → prix de chaque nuit → sous-total
 - [x] **Q7** dans `NOTES.md` : séquence `C1 vérifie → C2 vérifie → C1 insère → C2 insère` ; avec `BEGIN IMMEDIATE`, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
 - [x] Relire `Annulation` et la route `/annuler` (A) : remarque dans mon journal
 - [ ] A pose l'étiquette `niveau-3`
-- [ ] 1 cas limite dans `NOTES.md` (par exemple une exception au milieu de l'insertion : `ROLLBACK`, la base n'est pas bloquée)
+- [x] 1 cas limite dans `NOTES.md` (par exemple une exception au milieu de l'insertion : `ROLLBACK`, la base n'est pas bloquée)
 
 ---
 
 ## Partie B4 : Bonus B, la base se défend elle-même
 
-- [ ] Fichier `bonus-declencheur.sql` :
+- [x] Fichier `bonus-declencheur.sql` :
   ```sql
   CREATE TRIGGER pas_de_chevauchement
   BEFORE INSERT ON reservation
@@ -211,20 +211,21 @@ nuits → prix de chaque nuit → sous-total
     SELECT RAISE(ABORT, 'CHEVAUCHEMENT');
   END;
   ```
-- [ ] Ajouter à la fin du fichier deux `INSERT` directs : le premier passe, le second échoue avec `CHEVAUCHEMENT`
-- [ ] Tester avec `sqlite3 data/bungalows.sqlite < bonus-declencheur.sql`, ou avec un petit script PHP
-- [ ] Réfléchir : faut-il aussi un déclencheur `BEFORE UPDATE` (repasser une réservation annulée en `CONFIRMEE`) ?
-- [ ] **Question bonus** dans `NOTES.md` : non, `BEGIN IMMEDIATE` reste utile. Le déclencheur est un filet de sécurité, mais l'application doit afficher un refus clair, calculer le devis sur un état stable et éviter les erreurs brutes. Les deux sont complémentaires (défense en profondeur).
-- [ ] Commit : `Bonus B : déclencheur contre les chevauchements`
+- [x] Ajouter à la fin du fichier deux `INSERT` directs : le premier passe, le second échoue avec `CHEVAUCHEMENT`
+- [x] Tester avec `Get-Content bonus-declencheur.sql | sqlite3 data/bungalows.sqlite`, ou avec un petit script PHP
+- [x] Réfléchir : faut-il aussi un déclencheur `BEFORE UPDATE` (repasser une réservation annulée en `CONFIRMEE`) ?
+  - Oui, il le faut: pour empêcher de repasser une réservation ANNULEE en CONFIRMEE sur un créneau déjà pris (ou de modifier id_bungalow / arrivee / depart vers un conflit)
+- [x] **Question bonus** dans `NOTES.md` : non, `BEGIN IMMEDIATE` reste utile. Le déclencheur est un filet de sécurité, mais l'application doit afficher un refus clair, calculer le devis sur un état stable et éviter les erreurs brutes. Les deux sont complémentaires (défense en profondeur).
+- [x] Commit : `Bonus B : déclencheur contre les chevauchements`
 
 ---
 
 ## Partie B5 : livraison (ma part)
 
-- [ ] Capture d'une réservation enregistrée, dans `captures/`
-- [ ] Mes classes décrites dans la section « Architecture » de `NOTES.md`
-- [ ] Mes 3 cas limites dans `NOTES.md`
-- [ ] Réponses Q1, Q2, Q3, Q4, Q7 et question bonus dans `NOTES.md`
-- [ ] Mon journal et mon journal IA complets, **déplacés dans `journal/`** (`journal/journal-ETU004250.md`, `journal/journal-ia-ETU004250.md`)
-- [ ] Cases de la déclaration cochées dans mon journal IA
-- [ ] Je sais expliquer `Validation`, `Saison`, `Tarif` et `Annulation` (le code de Funaki)
+- [c] Capture d'une réservation enregistrée, dans `captures/`
+- [x] Mes classes décrites dans la section « Architecture » de `NOTES.md`
+- [x] Mes 3 cas limites dans `NOTES.md`
+- [x] Réponses Q1, Q2, Q3, Q4, Q7 et question bonus dans `NOTES.md`
+- [x] Mon journal et mon journal IA complets, **déplacés dans `journal/`** (`journal/journal-ETU004250.md`, `journal/journal-ia-ETU004250.md`)
+- [x] Cases de la déclaration cochées dans mon journal IA
+- [] Je sais expliquer `Validation`, `Saison`, `Tarif` et `Annulation` (le code de Funaki)
