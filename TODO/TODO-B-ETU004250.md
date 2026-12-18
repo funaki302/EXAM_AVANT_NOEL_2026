@@ -1,5 +1,11 @@
 # TODO de la personne B : SANORANA Coralie (ETU004250)
 
+```
+git add -A
+git commit -m "Ton message de commit" 
+git rev-parse --short HEAD
+```
+
 **Binôme :** RAFANOMEZANTSOA Funaki Live (A, ETU004169), voir [TODO-A-ETU004169.md](TODO-A-ETU004169.md)
 **Fichier commun :** [TODO-commun.md](TODO-commun.md) (contrat de nommage, relectures, livraison)
 
