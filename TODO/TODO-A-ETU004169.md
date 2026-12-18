@@ -123,12 +123,12 @@ curl.exe -X POST http://localhost:8000/devis -d "id_bungalow=2&nom_client=Test&e
 - [ok] Si aucun refus : `$devis = Devis::calculer($db, $d, $bungalow, $jour)`, puis `page(['saisie' => $d, 'resultat' => $devis])`
 - [ok] `resultat` contient `lignes` (nuits, sous-total, remise, net, taxe, total, acompte), `detail` et `'reservable' => true`
 - [ok] Contrôler avec B les exemples **A** à **H** de l'énoncé (tableau de la section 4) *(tous corrects par la page, après correction de l'ordre des arguments dans `Devis.php`)*
-- [ ] Commit : `Affichage du devis complet`
+- [ok] Commit : `Affichage du devis complet`
 
 ### A2.6 Fin du niveau 2
-- [ ] Relire `Remise`, `Client` et `Devis` (B) : remarque dans le journal
+- [ok] Relire `Remise`, `Client` et `Devis` (B) : remarque dans le journal
 - [ ] B pose l'étiquette `niveau-2`
-- [ ] Ajouter 1 cas limite dans `NOTES.md` (par exemple un séjour du 31/12 au 02/01 qui change d'année)
+- [ok] Ajouter 1 cas limite dans `NOTES.md` *(cas limite n° 7 : acompte et seuil des 7 jours, R12)*
 
 ---
 
