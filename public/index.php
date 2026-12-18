@@ -120,6 +120,7 @@ Flight::route('POST /reserver', function () {
         ],
         'saisie' => $saisie,
     ]);
+});
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
