@@ -216,16 +216,16 @@ nuits → prix de chaque nuit → sous-total
 - [x] Réfléchir : faut-il aussi un déclencheur `BEFORE UPDATE` (repasser une réservation annulée en `CONFIRMEE`) ?
   - Oui, il le faut: pour empêcher de repasser une réservation ANNULEE en CONFIRMEE sur un créneau déjà pris (ou de modifier id_bungalow / arrivee / depart vers un conflit)
 - [x] **Question bonus** dans `NOTES.md` : non, `BEGIN IMMEDIATE` reste utile. Le déclencheur est un filet de sécurité, mais l'application doit afficher un refus clair, calculer le devis sur un état stable et éviter les erreurs brutes. Les deux sont complémentaires (défense en profondeur).
-- [ ] Commit : `Bonus B : déclencheur contre les chevauchements`
+- [x] Commit : `Bonus B : déclencheur contre les chevauchements`
 
 ---
 
 ## Partie B5 : livraison (ma part)
 
-- [ ] Capture d'une réservation enregistrée, dans `captures/`
-- [ ] Mes classes décrites dans la section « Architecture » de `NOTES.md`
-- [ ] Mes 3 cas limites dans `NOTES.md`
-- [ ] Réponses Q1, Q2, Q3, Q4, Q7 et question bonus dans `NOTES.md`
-- [ ] Mon journal et mon journal IA complets, **déplacés dans `journal/`** (`journal/journal-ETU004250.md`, `journal/journal-ia-ETU004250.md`)
-- [ ] Cases de la déclaration cochées dans mon journal IA
-- [ ] Je sais expliquer `Validation`, `Saison`, `Tarif` et `Annulation` (le code de Funaki)
+- [c] Capture d'une réservation enregistrée, dans `captures/`
+- [x] Mes classes décrites dans la section « Architecture » de `NOTES.md`
+- [x] Mes 3 cas limites dans `NOTES.md`
+- [x] Réponses Q1, Q2, Q3, Q4, Q7 et question bonus dans `NOTES.md`
+- [x] Mon journal et mon journal IA complets, **déplacés dans `journal/`** (`journal/journal-ETU004250.md`, `journal/journal-ia-ETU004250.md`)
+- [x] Cases de la déclaration cochées dans mon journal IA
+- [] Je sais expliquer `Validation`, `Saison`, `Tarif` et `Annulation` (le code de Funaki)

@@ -20,7 +20,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | 7 | 14:20 | 3 | Creation de src/Reservation.php -> verrouillée transaction | 41a4523 | | |
 | 8 | 14:30 | 3 | Ajout dans route public/index.php 'POST /reserver' | c9f10ab | Creer une reservation, puis valider une 2eme fois la meme reservation | Creation 1 - Valider. Validation 2 -> refuser (periode occupe) |
 | 9 | 14:58 | 3 | Script de preuve de concurrence | 87b909e | lancement de `php concurence.php` | `Sans verrou`: double reservation sur meme periode accepter. `Avec verrou`: double reservation sur meme periode refuser. |
-| 10 | 15:30 | Bonus B | Creation du `TRIGGER` Declencheur de `CHEVAUCHEMENT`, avec prise en compte de `BEFORE UPDATE` | | Lancer un script sql pour inserer 2 reservations qui se chevauchent. | Message d'erreur "CHEVAUCHEMENT" |
+| 10 | 15:30 | Bonus B | Creation du `TRIGGER` Declencheur de `CHEVAUCHEMENT`, avec prise en compte de `BEFORE UPDATE` | f4637b9 | Lancer un script sql pour inserer 2 reservations qui se chevauchent. | Message d'erreur "CHEVAUCHEMENT" |
 
 ## Relectures croisées
 

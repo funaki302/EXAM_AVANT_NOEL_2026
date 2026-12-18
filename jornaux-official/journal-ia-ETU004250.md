@@ -18,7 +18,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 | 2 | 12:44 | Gemini | Creer la fonction choisir dans src/Remise.php | gardée | aucun | relecture | 60832cf |
 | 3 | 14:18 | Gemini | Corriger la class src/Reservation.php | gardée | aucun | relecture | 41a4523 |
 | 4 | 14:36 | Gemini | Corriger route POST /reserver dans public/index.php | modifiée | Format de retour vers la page `accueil.php` | jeu d'essai | d03f93b |
-| 5 | 15:30 | Gemini | gardée | Creer un script de teste pour Bonnus B | aucun | jeu d'essai(lancer le script sql) | |
+| 5 | 15:30 | Gemini | gardée | Creer un script de teste pour Bonnus B | aucun | jeu d'essai(lancer le script sql) | f4637b9 |
 
 ## Bilan personnel (trois à cinq lignes)
 
