@@ -63,7 +63,7 @@ Ordre **imposé** (énoncé, section 2.4) :
 | ✓ | Bungalow | Séjour | Ad./enf. | Attendu |
 |---|---|---|---|---|
 | [ok] | Ylang | 10 → 13/02/2027 | 2 / 1 | Refus : capacité 3 pour 2 |
-| [ ] | Vanille | 10 → 13/02/2027 | 2 / 4 | Accepté *(en attente de `Disponibilite` de Coralie)* |
+| [ok] | Vanille | 10 → 13/02/2027 | 2 / 4 | Accepté |
 | [ok] | Vanille | 10 → 13/02/2027 | 2 / 5 | Refus : capacité 5 pour 4 |
 | [ok] | Vanille | 10 → 13/02/2027 | 0 / 1 | Refus : au moins un adulte |
 | [ok] | Vanille | 30/02 → 04/03/2027 | 2 / 0 | Refus : date invalide (seul refus affiché) |
