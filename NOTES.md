@@ -32,6 +32,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6 | R2 | Séjour qui se termine le jour où commence une fermeture, ou qui commence le jour où elle finit | Accepté : la fermeture a les mêmes bornes qu'une réservation (`fin` exclu) | Vanille 27/02 → 01/03/2027 et 08 → 10/03/2027 : acceptables ; 02 → 04/03/2027 : refus |
 | 7 | R12 | Arrivée dans moins de 7 jours : arrivée le jour même, 6 jours avant, 7 jours avant | Moins de 7 jours : le net entier est exigé ; 7 jours ou plus : 30 % arrondi au millier supérieur (comparaison stricte `< 7`) | Vanille 04 → 07/02/2027 : date du jour 04/02/2027 ou 29/01/2027 : acompte 612 000 (net entier) ; 28/01/2027 ou 18/12/2026 : acompte 184 000 |
 | 8 | R9 | Un séjour 100 % basse saison pour un client fidèle | Remise fidélité appliquée | |
+| 9 | | Une exception au milieu de l'insertion | `ROLLBACK`, la base n'est pas bloquée |
 
 ## Table de décision de l'annulation
 
