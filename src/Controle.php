@@ -22,6 +22,11 @@ final class Controle
 
         // 2. Demande valide : séjour minimal (R7, niveau 2) et disponibilité (R2).
         //    Ces deux refus peuvent s'afficher ensemble.
+        $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+        $minimum = Tarif::sejourMinimal($nuits);
+        if (count($nuits) < $minimum) {
+            $refus[] = "Séjour minimal : $minimum nuits pour ces dates (demande : " . count($nuits) . ').';
+        }
         if (!Disponibilite::estLibre($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
             $refus[] = 'Bungalow occupé sur cette période (réservation ou fermeture).';
         }
