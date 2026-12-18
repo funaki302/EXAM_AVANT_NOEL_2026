@@ -19,8 +19,9 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 | 6 | 18/12 12h27 | 2 | Séjour minimal (R7) dans `Controle` | `ff0f898` | 24 → 27/12/2027 : 5 nuits ; 14 → 16/07/2027 : 3 nuits ; 20 → 23/12/2027 : accepté | 20 → 23/12 : 3 nuits de haute saison, minimum 3 exactement atteint |
 | 7 | 18/12 13h23 | 2 | Correction de l'ordre des arguments de `Tarif::detail` dans `Devis` | `1b95362` | Avant : `TypeError` sur tout devis valide ; après : exemple A correct | Erreur trouvée en relisant le code de Coralie (contrat de nommage non respecté) |
 | 8 | 18/12 13h23 | 2 | Affichage du devis complet dans la route `POST /devis` | `7d55006` | Exemples A à H par la page : nuits, sous-total, remise, net, taxe, acompte exacts ; G avec jour 2027-02-26 : net entier | Acompte : 6 jours avant l'arrivée = net entier, 7 jours = 30 % |
-| 9 | | | | | | |
-| 10 | | | | | | |
+| 9 | 18/12 14h08 | 3 | Annulation avec pénalité, sans `DELETE` (R13, R14) | `6baf470` | Rakoto (Ylang 10 → 14/01/2027) annulé le 27/12 : 0 % ; le 03/01 : 136 800, remboursement 200 ; le 05/01 : 319 200, reste dû 182 200. Vanille août : 28 j = 0 % ; 13 j et 4 j = 1 020 600 ; 3 j = 1 458 000 | Testé sur une base neuve en mémoire (vrai schéma) : 17 vérifications sur 17 |
+| 10 | 18/12 14h28 | 3 | Table de décision de l'annulation, réponses Q5 et Q6, limite du barème dans `NOTES.md` | `d3810cd` | Q5 : arrivée 14/07 à 13 j = 30 %, 15/07 à 13 j = 70 % | Barème laissé dans le code ; table en base notée comme amélioration possible |
+| 11 | 18/12 14h34 | 3 | Route `POST /annuler/@id` | `6cc6cbe` | Réservation 999 : refus « inconnue » ; déjà annulée, jour du départ, après le départ : refus | Message vert avec jours, pourcentage, pénalité, remboursement, reste dû |
 
 ## Relectures croisées
 
@@ -28,7 +29,7 @@ Hash : 7 premiers caractères de `git log --oneline`, ajoutés au journal après
 |---|---|---|---|
 | 1 | `fdbeb2e` | `Disponibilite` correcte (bornes strictes, seules les `CONFIRMEE`, fermetures, paramètres liés). Remarque : aucun commentaire n'explique que `depart` et `fin` sont exclus | *(à remplir quand Coralie aura ajouté le commentaire)* |
 | 2 | `7925c30` | `Devis` appelait `Tarif::detail($arrivee, $depart, $prix)` au lieu de `detail($prix, $arrivee, $depart)` : `TypeError` sur tout devis valide. Autre remarque : l'exemple E affiche « Aucune » au lieu de « aucune (haute saison) » | `1b95362` (ordre corrigé) |
-| 3 | | | |
+| 3 | `41a4523`, `f9bc329` | `Reservation` correcte : `BEGIN IMMEDIATE` au début, `ROLLBACK` sur refus et sur exception, `COMMIT` sinon ; `concurrence.php` montre (a) la double réservation et (b) le blocage. Remarques : après une réservation réussie, la page réaffiche le bouton « Réserver » (`reservable` reste à `true`), et `Reservation` relit le bungalow alors que `Controle::bungalow()` existe déjà (code en double, refus « Bungalow inexistant » jamais atteint) | |
 
 ## Étiquettes de fin de niveau posées par moi
 

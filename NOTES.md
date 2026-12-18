@@ -38,7 +38,14 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 ou plus (28 ou plus en haute saison) | 0 % | 0 % |
+| 7 à 13 (14 à 27) | 30 % | 30 % |
+| 2 à 6 (4 à 13) | 70 % | 70 % |
+| 0 ou 1 (0 à 3), ou arrivée dépassée | 100 % | 100 % |
+
+Saison décidée par la **nuit d'arrivée** seulement (R14). Cas de test choisis à une borne de chaque palier : 14, 7, 5 jours (Rakoto, hors haute saison) ; 28, 13, 4, 3 jours (Vanille en août, haute saison).
+
+**Limite et amélioration possible :** le barème est écrit dans le code (`Annulation::bareme`), donc le modifier demande de changer le programme. Amélioration possible : stocker le barème (seuils et pourcentages) dans une table `bareme_annulation`, pour que la gérante puisse le modifier sans toucher au code. Non fait ici, car la base est recréée à partir de `schema.sql` à chaque essai, et l'énoncé place la table de décision dans les notes. La règle R14 (seuils doublés si la nuit d'arrivée est en haute saison) resterait de toute façon dans le code.
 
 ## Réponses aux questions
 
@@ -67,6 +74,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 |---|---|
 | Meme si la reservation est comprise et respectes les conditions dans plusieurs remises (remise de fidelite, remise de longue duree, ...), on applique uniquement `la plus forte remise` | Meme si la reservation est comprise et respecte certaines regles de remise, mais si il y a au moin `un sejour de haute saison`, la remise n'est pas du tout applique. |
 
+5. Le 14 juillet est en saison moyenne (coefficient 120) : seuils normaux, 13 jours tombent dans le palier « 7 à 13 », donc 30 %. Le 15 juillet est en haute saison (coefficient 150) : seuils doublés, 13 jours tombent dans le palier « 4 à 13 », donc 70 %. Seule la nuit d'arrivée décide de la saison (R14), même si le reste du séjour est identique.
+
+6. Un `DELETE` effacerait la ligne : la gérante perdrait la pénalité due et le remboursement à faire (sa comptabilité), la somme déjà versée, la date d'annulation, et l'historique du client. Avec la suppression logique (`statut = 'ANNULEE'`), la ligne reste consultable et la réservation ne bloque plus le bungalow.
+
 7. Entre « vérifier la disponibilité » et « insérer », deux clients peuvent se croiser.
 
  : séquence C1 vérifie → C2 vérifie → C1 insère → C2 insère ; avec BEGIN IMMEDIATE, C2 ne peut même pas commencer sa vérification tant que C1 n'a pas terminé
@@ -91,4 +102,12 @@ PS D:\ITU\S5\Web_avance_Mr_Rojo\flight_php\EXAM_AVANT_NOEL_2026>
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+**Symptôme :** au niveau 2, tout devis valide plantait avec une `TypeError` (« Argument #1 ($prixBase) must be of type int, string given »), alors que chaque classe fonctionnait seule.
+
+**Cause :** `Devis` appelait `Tarif::detail($arrivee, $depart, $prixBase)` alors que la méthode attend `detail($prixBase, $arrivee, $depart)` : les deux parties du binôme n'avaient pas relu le contrat de nommage au moment d'assembler leur code (commit `7925c30`).
+
+**Pourquoi c'est instructif :** grâce à `declare(strict_types=1)` et aux types des paramètres, PHP a refusé l'appel tout de suite ; sans eux, il aurait converti les valeurs en silence et calculé des prix faux, beaucoup plus difficiles à repérer.
+
+**Correction :** arguments remis dans l'ordre du contrat (commit `1b95362`), puis exemples A à H rejoués par la page : tous corrects.
+
+**Leçon :** se mettre d'accord sur les signatures avant de coder, et tester l'assemblage dès que les deux parties sont poussées, pas seulement chaque classe seule.
